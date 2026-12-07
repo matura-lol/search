@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "env": { "browser": true },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "rules": {
+    "no-var": "error",
+    "prefer-const": "error",
+    "eqeqeq": ["error", "smart"],
+    "no-underscore-dangle": [
+      "error",
+      { "allow": ["_top", "_statsZoomWheel", "_openTimer", "_closeTimer", "_revealTimer", "_hideTimer"] }
+    ],
+    "unicorn/no-array-sort": "off",
+    "unicorn/no-array-reverse": "off",
+    "unicorn/consistent-function-scoping": "off"
+  },
+  "overrides": [
+    {
+      "files": ["web/learn.js"],
+      "globals": { "askAiButton": "readonly", "refreshAskAi": "readonly" }
+    }
+  ]
+}

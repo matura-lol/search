@@ -1,0 +1,18 @@
+# data & generated
+/data/
+/data.tar.zst
+/.uv-cache/
+/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+FIREJAIL.md
+
+# Mojo front proxy build output
+/build/
+__mojocache__/
+# node tooling for web/ lint + format (Oxc, Stylelint, HTMLHint)
+/node_modules/
+# local secrets (Cloudflare analytics token)
+.env

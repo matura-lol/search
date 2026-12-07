@@ -1,0 +1,5142 @@
+/* Self-hosted Noto Sans (OFL), subset to the weights the site uses. Served
+   from /fonts/ so no third-party font CDN is involved. */
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-400i.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-700i.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --bg: #14161a;
+  --fg: #e7e9ec;
+  --muted: #9aa3ad;
+  --line: #2c313a;
+  --soft: #232830;
+  --link: #7fb0ff;
+  --url: #7fd18a;
+  --accent: #4c8dff;
+  --hit: #4a3f12;
+  --card: #1d2026;
+  --shadow: 0 1px 5px rgb(0 0 0 / 55%);
+  --radius: 10px;
+
+  /* Premium system (wisemedia.io "premium mechanics"): one modular type scale
+     (1.25 ratio), an 8pt spacing rhythm, one measure, one motion curve. */
+  --fs-meta: 0.75rem; /* 12 — captions, badges, meta */
+  --fs-ui: 0.8125rem; /* 13 — controls, breadcrumbs */
+  --fs-body: 1rem; /* 16 — body copy */
+  --fs-lead: 1.25rem; /* 20 — lead paragraphs, result titles */
+  --fs-h3: 1.5625rem; /* 25 */
+  --fs-h2: 1.9375rem; /* 31 */
+  --fs-h1: clamp(1.75rem, 3.4vw, 2.4375rem); /* 28 → 39 */
+  --fs-hero: clamp(2.25rem, 7vw, 3rem); /* 36 → 48 */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-6: 48px;
+  --sp-8: 64px;
+  --sp-12: 96px;
+  --measure: 68ch;
+  --dur: 180ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #fff;
+  --fg: #1c1c1c;
+  --muted: #585858;
+  --line: #d9d9d9;
+  --soft: #f6f6f6;
+  --link: #1a0dab;
+  --url: #0b7a0b;
+  --accent: #2b6cb0;
+  --hit: #fff2a8;
+  --card: #fff;
+  --shadow: 0 1px 5px rgb(0 0 0 / 12%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    16px/1.5 "Noto Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Ubuntu,
+    Arial,
+    sans-serif;
+}
+
+/* iOS flashes a grey highlight on every tap; the :active press states
+   already give feedback, so the flash is just noise. */
+html {
+  -webkit-tap-highlight-color: transparent;
+
+  /* Kill double-tap-zoom re-triggers on rapid taps; pan/pinch stay. */
+  touch-action: manipulation;
+}
+
+body {
+  min-height: 100vh;
+
+  /* Mobile browsers resize the visual viewport as their chrome
+     shows/hides, so a `100vh` body can be shorter than the real
+     screen and leave the footer floating above the true bottom.
+     `dvh` tracks the actual visible viewport; browsers that don't
+     support it simply ignore the line and keep the vh fallback. */
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+main {
+  flex: 1 0 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+.footer {
+  flex-shrink: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.searchbtn svg {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- home ---------- */
+.home {
+  position: relative;
+  min-height: 74vh;
+  min-height: 74dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  /* Anchored so the input bar lands at the vertical center of the screen
+     (desktop brand is taller than the phone's, hence the bigger offset;
+     the ≤720px block overrides it). */
+  padding: calc(50dvh - 190px) 20px 40px;
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  width: 72px;
+  height: 72px;
+  display: block;
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 0;
+  color: var(--fg);
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.searchbox {
+  position: relative;
+  z-index: 20; /* keep search + its suggestions above the collapsible learning section */
+  display: flex;
+  align-items: center;
+  width: min(620px, 100%);
+  margin-top: 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 5px 6px 5px 18px;
+}
+
+/* Predictive suggestions: full search-box width. */
+.suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  max-height: 62vh;
+  max-height: 62dvh; /* keyboard-open phones shrink the visual viewport */
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.suggest-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.suggest-item:hover,
+.suggest-item[aria-selected="true"] {
+  background: var(--soft);
+}
+
+.suggest-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.suggest-kind {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.searchbox input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 16px;
+  padding: 12px 8px;
+}
+
+/* While loading, the magnifier morphs into a star and back. */
+.searchbtn svg {
+  transition:
+    opacity 0.3s ease,
+    transform 0.38s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.searchbox.is-loading .searchbtn svg {
+  opacity: 0;
+  transform: scale(0.45) rotate(-40deg);
+}
+
+.searchbtn::after {
+  content: "✨";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0.4) rotate(35deg);
+  transition:
+    opacity 0.3s ease,
+    transform 0.38s cubic-bezier(0.2, 0.8, 0.3, 1);
+  pointer-events: none;
+
+  /* colourise the sparkle to the magnifier's blue (#4c8dff) */
+  filter: brightness(0) saturate(100%) invert(52%) sepia(66%) saturate(2600%) hue-rotate(200deg)
+    brightness(101%) contrast(101%);
+}
+
+.searchbox.is-loading .searchbtn::after {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchbtn svg,
+  .searchbtn::after {
+    transition: none;
+  }
+}
+
+.searchbtn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.searchbtn svg {
+  stroke: var(--accent);
+}
+
+.searchbox.compact .searchbtn svg {
+  stroke: var(--accent);
+}
+
+.tagline {
+  color: var(--muted);
+  margin: 22px 0 0;
+  font-size: 15px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+
+.home-stats {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+/* ---------- topbar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 22px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+}
+
+.searchbox.compact {
+  margin-top: 0;
+  flex: 1;
+  min-width: 0;
+  max-width: 680px;
+  border-radius: 12px;
+  padding: 2px 4px 2px 14px;
+}
+
+.searchbox.compact .searchbtn {
+  width: 32px;
+  height: 32px;
+}
+
+.searchbox.compact input {
+  padding: 6px 8px;
+  font-size: 15px;
+}
+
+.topbar-right {
+  margin-left: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-right > :not(.topbar-cue) {
+  position: relative;
+  z-index: 2;
+}
+
+.support-link {
+  color: var(--accent, #3b82f6);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.support-link:hover {
+  text-decoration: underline;
+}
+
+/* Bento box for Discord mark in the topbar */
+.discord-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.14s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.discord-link svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.discord-link:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--fg);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+}
+
+.discord-link:hover svg {
+  transform: rotate(360deg);
+}
+
+.discord-link:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .discord-link:hover svg {
+    transform: none;
+  }
+}
+
+/* Bento box for theme toggle button (moon with stars / sun with rainbow) */
+.themebtn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  color: var(--fg);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.14s ease,
+    box-shadow 0.15s ease;
+}
+
+.themebtn:hover {
+  border-color: var(--accent);
+  background: var(--soft);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 8%);
+}
+
+.themebtn:active {
+  transform: scale(0.94);
+}
+
+.theme-bento-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 9px;
+  z-index: 1;
+}
+
+.theme-glyph {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+.themebtn.spin .theme-glyph {
+  animation: theme-spin 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* Stars behind moon in dark mode */
+.theme-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .theme-stars {
+  opacity: 1;
+  transform: scale(1);
+}
+
+[data-theme="dark"] .theme-glyph {
+  filter: drop-shadow(0 0 3px rgb(255 235 160 / 30%));
+}
+
+.theme-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.theme-stars .star-1 {
+  animation: star-twinkle 1.8s infinite ease-in-out;
+}
+
+.theme-stars .star-2 {
+  animation: star-twinkle 2.3s infinite ease-in-out 0.4s;
+}
+
+.theme-stars .star-3 {
+  animation: star-twinkle 1.6s infinite ease-in-out 0.9s;
+}
+
+.theme-stars .star-dot-2 {
+  animation: star-twinkle 2s infinite ease-in-out 1.2s;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.6);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+/* Bento foreground container (Layer 3 - in front of glyph) */
+.theme-front-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 9px;
+  z-index: 3;
+}
+
+/* Cloud 1: behind the sun (Layer 1) - slides in from top-left on unhover / theme switch */
+.theme-cloud-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-18px, -10px) scale(0.7);
+  transition:
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease;
+}
+
+[data-theme="light"] .theme-cloud-back {
+  opacity: 0.95;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Cloud 2: in front of the sun (Layer 3) - slides in from bottom-right on unhover / theme switch */
+.theme-cloud-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(18px, 10px) scale(0.7);
+  transition:
+    transform 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.03s,
+    opacity 0.32s ease;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 15%));
+}
+
+[data-theme="light"] .theme-cloud-front {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* On hover in light mode: clouds slide out to their respective sides (clearing the sun) */
+[data-theme="light"] .themebtn:hover .theme-cloud-back {
+  opacity: 0;
+  transform: translate(-18px, -10px) scale(0.65);
+  transition:
+    transform 0.36s cubic-bezier(0.3, 0, 0.2, 1),
+    opacity 0.25s ease;
+}
+
+[data-theme="light"] .themebtn:hover .theme-cloud-front {
+  opacity: 0;
+  transform: translate(18px, 10px) scale(0.65);
+  transition:
+    transform 0.38s cubic-bezier(0.3, 0, 0.2, 1),
+    opacity 0.25s ease;
+}
+
+/* On hover in dark mode: dim stars */
+[data-theme="dark"] .themebtn:hover .theme-stars {
+  opacity: 0.3;
+}
+
+[data-theme="light"] .theme-glyph {
+  filter: drop-shadow(0 0 4px rgb(255 180 0 / 40%));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-stars .theme-star {
+    animation: none;
+  }
+
+  .theme-cloud-back,
+  .theme-cloud-front {
+    transition: opacity 0.2s ease;
+  }
+}
+
+/* ---------- 3-dot menu (topbar + homepage) ---------- */
+.menu {
+  position: relative;
+}
+
+.home-menu {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+}
+
+.home-actions {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 20;
+}
+
+.home-actions .home-menu {
+  position: static;
+}
+
+/* ---------- homepage bento box (top left) ---------- */
+.home-bento {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  z-index: 25;
+  width: clamp(260px, 22vw, 310px);
+  text-align: left;
+}
+
+/* The left-edge arrow tab that opens the stats drawer; only shown on phones. */
+.home-bento-toggle {
+  display: none;
+}
+
+.bento-ticker-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  animation: recap-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.15s ease;
+}
+
+.bento-ticker-card:hover {
+  border-color: var(--accent);
+}
+
+.bento-ticker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bento-ticker-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bento-ticker-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.bento-ticker-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--accent);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+/* Staggered load animations matching recap */
+.bento-ticker-kpis,
+.bento-ticker-top,
+.bento-diff-section {
+  animation: recap-fade 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.bento-ticker-kpis {
+  animation-delay: 0.06s;
+}
+
+.bento-ticker-top {
+  animation-delay: 0.12s;
+}
+
+.bento-diff-section {
+  animation-delay: 0.18s;
+}
+
+.bento-ticker-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.bento-ticker-kpi {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 9px;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.bento-ticker-kpi b {
+  display: block;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg);
+}
+
+.bento-ticker-kpi span {
+  display: block;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+}
+
+.bento-ticker-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--soft);
+  padding-top: 10px;
+}
+
+.bento-donut {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  flex: 0 0 76px;
+}
+
+.bento-donut svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bento-donut circle {
+  transition: stroke-dasharray 0.85s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.bento-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bento-donut-center b {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.bento-donut-center span {
+  font-size: 8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.bento-bars {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bento-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bento-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+}
+
+.bento-bar-label {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.bento-bar-val {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-bar-track {
+  height: 5px;
+  background: var(--soft);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bento-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.bento-bar-fill.dim {
+  background: var(--muted);
+  opacity: 0.5;
+}
+
+.bento-diff-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--soft);
+  padding-top: 10px;
+}
+
+.bento-diff-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bento-diff-title {
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.bento-diff-sub {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.bento-diff-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+  padding: 2px 0 0;
+}
+
+.bento-diff-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 4px;
+}
+
+.bento-diff-col {
+  flex: 1;
+  min-width: 3px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+}
+
+.bento-diff-bar {
+  width: 100%;
+  height: 0;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+  transition:
+    height 0.6s cubic-bezier(0.2, 0.8, 0.3, 1),
+    filter 0.14s ease;
+}
+
+.bento-diff-col:hover .bento-diff-bar {
+  filter: brightness(1.25);
+  background: #60a5fa;
+}
+
+.menu-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    transform 0.14s ease;
+}
+
+.menu-btn:hover {
+  border-color: var(--accent);
+}
+
+.menu-btn:active {
+  transform: scale(0.94);
+}
+
+.menu-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentcolor;
+}
+
+/* While the menu is open, the three kebab dots run the loader wave along a
+   horizontal line: each dot takes its turn sliding out and back, then every
+   dot settles into the straight kebab line before the next round. All three
+   share one timeline (not per-dot delays) so they re-align. */
+
+/* On click the three kebab dots run one quick `l7` wave, vertical and reversed
+   so the column grows out of the lowest dot; it plays once and settles back
+   into the straight kebab (re-triggered each time the menu opens). */
+.menu.open .menu-btn svg circle,
+.menu.closing .menu-btn svg circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-duration: 0.28s;
+  animation-iteration-count: 1;
+
+  /* No fill mode: once it finishes the dot is styled exactly as when closed,
+     so it never lingers on a held frame or a compositing layer. */
+  animation-fill-mode: none;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.menu.open .menu-btn svg circle:nth-child(1) {
+  animation-name: menu-dot-l7-1;
+}
+
+.menu.open .menu-btn svg circle:nth-child(2) {
+  animation-name: menu-dot-l7-2;
+}
+
+.menu.open .menu-btn svg circle:nth-child(3) {
+  animation-name: menu-dot-l7-3;
+}
+
+/* Closing mirrors the wave (bottom leads). Distinct keyframe names so the
+   browser restarts the animation instead of keeping the finished one. */
+.menu.closing .menu-btn svg circle:nth-child(1) {
+  animation-name: menu-dot-l7-1-rev;
+}
+
+.menu.closing .menu-btn svg circle:nth-child(2) {
+  animation-name: menu-dot-l7-2-rev;
+}
+
+.menu.closing .menu-btn svg circle:nth-child(3) {
+  animation-name: menu-dot-l7-3-rev;
+}
+
+@keyframes menu-dot-l7-1 {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  33% {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes menu-dot-l7-2 {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  50% {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes menu-dot-l7-3 {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  66% {
+    transform: scaleY(0);
+  }
+}
+
+/* Mirrored timelines for the closing wave (reverse of the ones above). */
+@keyframes menu-dot-l7-1-rev {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  67% {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes menu-dot-l7-2-rev {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  50% {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes menu-dot-l7-3-rev {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  34% {
+    transform: scaleY(0);
+  }
+}
+
+.menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 80;
+  min-width: 212px;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.menu-list[hidden] {
+  display: none;
+}
+
+.menu-list.reveal {
+  animation: menu-drop 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.menu-list.rise {
+  animation: menu-rise 0.28s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-rise {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scaleY(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-list.reveal,
+  .menu-list.rise {
+    animation: none;
+  }
+}
+
+.menu-list a {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--fg);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-list a:hover {
+  background: var(--soft);
+  text-decoration: none;
+}
+
+@keyframes theme-spin {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.theme-particle {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  animation: theme-pop 1s cubic-bezier(0.3, 0.1, 0.7, 1) forwards;
+}
+
+/* They just fall down from the button — no upward explosion. */
+@keyframes theme-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--fall, 120px))) scale(0.9);
+  }
+}
+
+/* ---------- low-power mode (auto on weak hardware; see initLowFx) ---------- */
+
+/* The loadbar is a transient progress cue, not always-on eye candy, so it
+   keeps its grow/retract animation even in the lean profile. */
+html.lowfx .theme-particle {
+  display: none !important;
+}
+
+/* "Dni do matury" flip: the logo rotates away and back once per visit. */
+.brand {
+  perspective: 900px;
+}
+
+.logo-flip {
+  display: grid;
+  margin: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.logo-flip > .logo-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  /* The front needs an explicit transform, otherwise Firefox keeps rendering
+     its backface and "matura.lol" stays visible behind "Do matury". */
+  transform: rotateX(0deg);
+  text-align: center;
+}
+
+.logo-flip .logo-back {
+  transform: rotateX(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.logo-flip .logo-back .days-line {
+  white-space: nowrap;
+}
+
+.logo-flip .logo-back .days-rest {
+  color: var(--fg);
+}
+
+.logo-flip .logo-back .days-num {
+  color: var(--accent);
+}
+
+.logo-flip:hover,
+.logo-flip.flipped,
+.brand:hover .logo-flip {
+  transform: rotateX(180deg);
+}
+
+/* ---------- tabs + filters ---------- */
+.tabs {
+  display: flex;
+  gap: 20px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 6px 22px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 10px 2px 9px;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab.on {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.filterbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 12px 22px;
+  align-items: center;
+}
+
+.filterbar label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.filterbar select {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 13px;
+
+  /* Long option labels (e.g. "z rozwiązaniem (1 234 567)") must not widen a
+     wrapped flex row past the viewport; the option text scrolls inside the
+     closed select instead. */
+  min-width: 0;
+  max-width: 100%;
+}
+
+.filterbar .clear {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+  margin-left: 4px;
+  padding: 6px 4px;
+}
+
+/* ---------- "narzędzia" disclosure around the filter row ---------- */
+.tools {
+  max-width: 820px;
+  margin: 20px auto 0;
+  padding: 0 22px;
+}
+
+.tools > .tools-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.tools > .tools-summary::after {
+  content: "▾";
+  font-size: 10px;
+  line-height: 1;
+  transition: transform var(--dur) var(--ease);
+}
+
+/* Shift the squircle left by its own border+padding so its label starts on the
+   same axis as the results meta ("N zadań dla …"). */
+.tools > .tools-summary {
+  margin-left: -13px;
+}
+
+.tools > .tools-summary[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+.tools > .tools-summary:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+
+.tools > .tools-summary:active {
+  transform: translateY(1px);
+}
+
+/* Smooth slide: the panel animates from 0 to its natural height. */
+.tools-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur) var(--ease);
+}
+
+.tools-panel > .tools-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tools.open .tools-panel {
+  grid-template-rows: 1fr;
+}
+
+/* The parent already supplies the 820px column and 22px gutter. */
+.tools .filterbar {
+  max-width: none;
+  margin: 0;
+  padding: 12px 0;
+}
+
+/* ---------- results ---------- */
+.results-wrap {
+  max-width: 820px;
+  margin: 4px auto 70px;
+  padding: 0 22px;
+}
+
+/* ---------- recap sidebar (desktop only) ---------- */
+
+/* The results column stays centred; the recap is pinned out of flow to its
+   left, so it never pushes the questions off-centre. */
+.results-cols {
+  max-width: 820px;
+  margin: 4px auto 70px;
+  padding: 0 22px;
+}
+
+.results-cols .results-wrap {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recap {
+  display: none;
+}
+
+.recap[hidden] {
+  display: none !important;
+}
+
+/* The recap widens with the viewport, shrinks on smaller desktops and retracts
+   entirely on mobile/tablet. */
+:root {
+  --recap-w: clamp(220px, 20vw, 340px);
+  --recap-gap: 24px;
+  --recap-x: calc(var(--recap-w) + var(--recap-gap) + 16px);
+}
+
+@media (width >= 1024px) {
+  /* Narrow the results just enough to leave a gutter for the recap, so the
+     column stays centred and nothing overlaps. The tabs/tools rows sit on
+     the same axis and must shrink with it, or the recap covers their left
+     edge at 1024–~1500px viewports. */
+  .results-cols {
+    max-width: min(820px, calc(100vw - 2 * var(--recap-x)));
+  }
+
+  .tabs,
+  .tools {
+    max-width: min(820px, calc(100vw - 2 * var(--recap-x)));
+  }
+
+  .recap {
+    display: block;
+    position: fixed;
+    top: 90px; /* small gap under the sticky topbar */
+    left: max(
+      16px,
+      calc(50% - min(410px, 50vw - var(--recap-x)) - var(--recap-gap) - var(--recap-w))
+    );
+    width: var(--recap-w);
+    max-height: calc(100vh - 110px);
+
+    /* Content taller than the box (short laptops) scrolls on wheel/keys;
+       the scrollbar stays hidden so the streaming-in charts never show one.
+       overscroll keeps the wheel on the recap instead of the page. */
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+
+  .recap::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Dismissing the recap must return the reserved width (results.no-recap is
+   set by app.js only when the panel is really off, so the skeleton never
+   reflows on the default path). The tabs/tools rows follow, or the results
+   would shift left of the tab row. */
+.results.no-recap .results-cols,
+.results.no-recap .tabs,
+.results.no-recap .tools {
+  max-width: 820px;
+}
+
+@media (width <= 1023px) {
+  .recap {
+    display: none !important;
+  }
+}
+
+.recap-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 14px;
+  animation: recap-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+@keyframes recap-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.recap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.recap-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.recap-sub {
+  display: none;
+}
+
+/* Recap elements fade in one after another. */
+.recap-kpis,
+.recap-donut,
+.recap-bars,
+.recap-difficulty,
+.recap-paper {
+  animation: recap-fade 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.recap-kpis {
+  animation-delay: 0.05s;
+}
+
+.recap-donut {
+  animation-delay: 0.12s;
+}
+
+.recap-bars {
+  animation-delay: 0.18s;
+}
+
+.recap-difficulty {
+  animation-delay: 0.2s;
+}
+
+.recap-paper {
+  animation-delay: 0.24s;
+}
+
+@keyframes recap-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.recap-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.recap-kpi {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--bg);
+  min-width: 0;
+}
+
+.recap-kpi b {
+  display: block;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recap-kpi span {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.recap-kpi.wide {
+  grid-column: 1 / -1;
+}
+
+/* Donut + difficulty chart share one row: the pie on the left, a compact
+   column chart beside it. */
+.recap-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 12px;
+}
+
+.recap-donut {
+  position: relative;
+  width: 128px;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.recap-donut svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.recap-donut circle {
+  transition:
+    stroke-dasharray 0.85s cubic-bezier(0.2, 0.8, 0.3, 1),
+    stroke-width 0.16s ease;
+}
+
+.recap-seg:hover {
+  stroke-width: 24;
+}
+
+.recap-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.recap-donut-center b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.recap-donut-center span {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+}
+
+.recap-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recap-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+
+  /* roomy hit/highlight area around the label */
+  padding: 6px 9px;
+  margin: 0 -9px;
+  border-radius: 9px;
+
+  /* rows fade in one after another (see --i set by JS) */
+  animation: recap-fade 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.recap-seg {
+  cursor: pointer;
+}
+
+.recap-seg-link {
+  cursor: pointer;
+}
+
+.recap-bar {
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease;
+  transform-origin: left center;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.recap-bar {
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+a.recap-bar,
+a.recap-bar:hover,
+a.recap-bar * {
+  text-decoration: none;
+}
+
+a.recap-bar:hover {
+  transform: scale(1.05);
+  background: var(--soft);
+}
+
+a.recap-bar:hover .recap-bar-label {
+  color: var(--accent);
+}
+
+.recap-paper a,
+.recap-paper a:hover {
+  text-decoration: none;
+}
+
+.recap-bar[hidden] {
+  display: none !important;
+}
+
+.recap-bar.slide-up {
+  animation: recap-slide-up 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes recap-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cross-highlight: a donut colour lights its list row and vice versa. */
+.recap-seg.lit {
+  stroke-width: 24;
+}
+
+.recap-bar.lit {
+  background: var(--soft);
+}
+
+.recap-bar.lit .recap-bar-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.recap-bar-label {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recap-bar-val {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.recap-bar-track {
+  grid-column: 1 / -1;
+  height: 7px;
+  border-radius: 5px;
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.recap-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--accent), var(--link));
+  transition: width 0.85s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.recap-paper {
+  margin-top: 12px;
+  border-top: 1px solid var(--soft);
+  padding-top: 10px;
+}
+
+.recap-difficulty {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Title centred horizontally over the columns. */
+.recap-difficulty-title {
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+
+/* Vertical difficulty chart: coloured columns rising like the donut draws. */
+.recap-diff-chart {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 72px;
+}
+
+.recap-diff-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1px;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  transform-origin: center bottom;
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease;
+}
+
+a.recap-diff-col:hover {
+  transform: scale(1.08);
+  z-index: 2;
+}
+
+a.recap-diff-col:hover,
+a.recap-diff-col:hover * {
+  text-decoration: none;
+}
+
+a.recap-diff-col:hover .recap-diff-label {
+  color: var(--accent);
+}
+
+a.recap-diff-col:hover .recap-diff-bar {
+  filter: brightness(1.1);
+}
+
+.recap-diff-val {
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.recap-diff-bar {
+  display: block;
+  width: 100%;
+  max-width: 20px;
+  height: 0;
+  border-radius: 4px 4px 1px 1px;
+  background: var(--c);
+  transition: height 0.85s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.recap-diff-label {
+  font-size: 7.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  color: var(--muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.recap-paper-title {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.recap-paper a {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.recap-paper small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+@media (width <= 1023px) {
+  .results-cols {
+    max-width: 820px;
+    padding: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recap-card {
+    animation: none;
+  }
+
+  .recap-donut circle,
+  .recap-bar-fill,
+  .recap-diff-bar {
+    transition: none;
+  }
+}
+
+/* ---------- related problems panel (desktop only, right of the task) ----------
+   Mirrors the recap: fixed in the gutter so the task column stays centred.
+   It sits opposite the recap and is a 2x2 bento of image/colour tiles. */
+.related {
+  display: none;
+}
+
+:root {
+  --related-w: clamp(220px, 20vw, 320px);
+  --related-x: calc(var(--related-w) + var(--recap-gap) + 16px);
+}
+
+@media (width >= 1024px) {
+  /* Leave a gutter for the panel, exactly like .results-cols does for recap.
+     Scoped to tasks that actually have the panel, so paper/browse pages keep
+     their width. (`:has()` is the fallback for a missing has-related class.) */
+  .problem.has-related,
+  .problem:has(> .related) {
+    max-width: min(1000px, calc(100vw - 2 * var(--related-x)));
+  }
+
+  .related {
+    display: block;
+    position: fixed;
+    top: 90px;
+    right: max(
+      16px,
+      calc(50% - min(500px, 50vw - var(--related-x)) - var(--recap-gap) - var(--related-w))
+    );
+    width: var(--related-w);
+    max-height: calc(100vh - 110px);
+    overflow: hidden;
+  }
+}
+
+/* The bento box that holds the 2x2 grid. */
+.related-box {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 12px;
+}
+
+.related-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+.related-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  margin: 0 0 0 2px;
+}
+
+/* The × that dismisses a panel (recap, podobne zadania); re-enable in /docs. */
+.panel-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--fg);
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.panel-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.panel-close:active {
+  transform: scale(0.94);
+}
+
+.panel-close svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Each tile is just the cutout image, or a colour block from the PDF-carousel
+   palette when the question has no precomputed image. */
+.related-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--c, var(--accent));
+  text-decoration: none;
+  isolation: isolate;
+  transition:
+    transform 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+  animation: recap-fade 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+.related-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--c, var(--accent));
+  box-shadow: 0 6px 16px rgb(0 0 0 / 28%);
+  text-decoration: none;
+}
+
+.related-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* The image fills the tile over the colour, so a missing/broken image still
+   leaves the palette colour underneath. */
+.related-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+/* Tint the whole preview with the tile colour (blends only with the image):
+   barely there at rest, stronger on hover. */
+.related-card.has-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--c, var(--accent));
+  mix-blend-mode: multiply;
+  opacity: 0.12;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.related-card.has-img:hover::after {
+  opacity: 0.55;
+}
+
+.related-card-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--c, var(--accent)) 68%, #fff),
+    var(--c, var(--accent))
+  );
+}
+
+/* The first two działy ride over the preview as translucent squircles. */
+.related-card-tags {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.related-tag {
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(20 22 26 / 14%);
+  border: 1px solid rgb(255 255 255 / 24%);
+  color: #333;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.related-card:hover .related-tag {
+  background: rgb(20 22 26 / 62%);
+  border-color: rgb(255 255 255 / 42%);
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 90%);
+}
+
+.related-tag.more {
+  font-weight: 700;
+}
+
+/* Phones/tablets: "Podobne zadania" is content navigation, so it gets a
+   horizontal snap strip below the task instead of being dropped. */
+@media (width <= 1023px) {
+  .related {
+    display: block;
+    position: static;
+    width: auto;
+    max-height: none;
+    margin-top: 28px;
+  }
+
+  .related-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .related-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .related-card {
+    flex: 0 0 44vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .related-card {
+    animation: none;
+  }
+}
+
+.results-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.hit {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border-bottom: 1px solid var(--soft);
+
+  /* Skip layout/paint for off-screen cards (big win on long result pages). */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+
+  /* The whole card is a stretched link; hover tints it like .paper-item. */
+  transition: background 0.14s ease;
+}
+
+.hit:hover {
+  background: var(--soft);
+}
+
+/* Keyboard focus on the stretched link tints the card like hover does. */
+.hit:has(a:focus-visible) {
+  background: var(--soft);
+}
+
+/* Stretched link: the whole card (incl. the thumb) opens the problem, while
+   the inner controls stay tappable above the overlay. */
+.hit-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hit-actions a,
+.hit-actions summary,
+.hit-key-details,
+.topic-pill {
+  position: relative;
+  z-index: 1;
+}
+
+.hit.noimg {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hit-url {
+  color: var(--url);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Mobile: roomier, rounder result cards (8pt grid, card padding 20px,
+   rounded-3xl, gap to 16) so the primary content reads as tappable cards. */
+@media (width <= 720px), (hover: none) and (height <= 600px) {
+  .hit {
+    padding: 20px;
+    border-radius: 22px;
+    gap: 16px;
+  }
+}
+
+.hit-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 2px;
+}
+
+.favicon {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  transform: translateY(0.25px);
+}
+
+.favicon.descender {
+  transform: translateY(-0.25px);
+}
+
+.hit-title {
+  margin: 2px 0 4px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+.hit-title a {
+  color: var(--link);
+}
+
+.hit-snippet {
+  margin: 0 0 8px;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.hit-snippet mark,
+.hit-key mark {
+  background: var(--hit);
+  color: inherit;
+  padding: 0 1px;
+}
+
+.hit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+  min-width: 0;
+}
+
+.badge {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1px 9px;
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.badge.difficulty-0 {
+  color: #15803d;
+  border-color: #a7d7b8;
+  background: #eef9f1;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .badge.difficulty-0 {
+  color: #6ee7a0;
+  border-color: #1f6b3a;
+  background: #122a1c;
+}
+
+.badge.difficulty-1 {
+  color: #1d7a4f;
+  border-color: #a3d6b0;
+  background: #eefaf2;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .badge.difficulty-1 {
+  color: #86efac;
+  border-color: #1f6b3a;
+  background: #122a1c;
+}
+
+.badge.difficulty-2 {
+  color: #a16207;
+  border-color: #e3cf8a;
+  background: #fdf9ec;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .badge.difficulty-2 {
+  color: #fcd34d;
+  border-color: #6b521f;
+  background: #2a2212;
+}
+
+.badge.difficulty-3 {
+  color: #c2410c;
+  border-color: #efc0a0;
+  background: #fdf1e8;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .badge.difficulty-3 {
+  color: #fdba74;
+  border-color: #7a3f1a;
+  background: #332013;
+}
+
+.badge.difficulty-4 {
+  color: #b91c1c;
+  border-color: #f0a8a8;
+  background: #fdeeee;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .badge.difficulty-4 {
+  color: #fca5a5;
+  border-color: #7a2626;
+  background: #331414;
+}
+
+.hit-topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 2px 0 6px;
+
+  /* Inset by the badge's border+padding so "działy:"'s first glyph lines up
+     with the badge text above it. */
+  padding-left: 10px;
+}
+
+.topic-pill {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 8px;
+  background: var(--soft);
+  color: var(--fg);
+  font-size: 11px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    border-color 0.14s ease,
+    color 0.14s ease,
+    background 0.14s ease;
+}
+
+.topic-pill:hover {
+  border-color: var(--accent);
+  background: transparent;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.topic-pill:active {
+  transform: translateY(1px);
+}
+
+.badge.answer {
+  border-radius: 6px;
+  color: #b23b1c;
+  border-color: #e2a897;
+  background: #fdf1ec;
+  font-weight: 600;
+}
+
+/* "odpowiedź: rozwiązuje…" — pulses between lighter and darker while the
+   on-demand solver works; never fully invisible. */
+#ai-solving {
+  animation: solving-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes solving-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+[data-theme="dark"] .badge.answer {
+  color: #ffb59a;
+  border-color: #6b3a2c;
+  background: #33231d;
+}
+
+.badge.ai {
+  color: #6d4fc4;
+  border-color: #cabdf0;
+  background: #f4f1fd;
+  font-weight: 600;
+  cursor: help;
+}
+
+[data-theme="dark"] .badge.ai {
+  color: #c3b3ff;
+  border-color: #4a3b7a;
+  background: #241d3a;
+}
+
+.ai-notice {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+  margin: 6px 0;
+}
+
+.hit-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+/* "Zapytaj AI" forwards to Duck.ai (not affiliated) — the mark spins on hover. */
+.ask-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+}
+
+.ask-ai-logo {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.ask-ai:hover {
+  text-decoration: none;
+}
+
+.ask-ai:hover .ask-ai-logo {
+  animation: ask-ai-jump 0.75s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* A couple of hops, then it settles (no spin). */
+@keyframes ask-ai-jump {
+  0% {
+    transform: translateY(0);
+  }
+
+  18% {
+    transform: translateY(-5px);
+  }
+
+  36% {
+    transform: translateY(0);
+  }
+
+  52% {
+    transform: translateY(-3px);
+  }
+
+  68% {
+    transform: translateY(0);
+  }
+
+  80% {
+    transform: translateY(-1px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.ask-ai-note {
+  color: var(--muted);
+  font-size: 11px;
+  align-self: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-ai:hover .ask-ai-logo {
+    animation: none;
+  }
+}
+
+.hit-actions details summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.hit-key {
+  margin: 6px 0 0;
+  color: var(--fg);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* The answer/solution disclosures' accent label is affordance enough; the
+   native disclosure marker would double it on touch rows (where the summary
+   turns into a flex row), so hide it everywhere. */
+.hit-key-details summary {
+  list-style: none;
+}
+
+.hit-key-details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Fixed box so lazy images can't shift the card as they load (CLS). */
+.hit-thumb {
+  width: 170px;
+  aspect-ratio: 4 / 3;
+  align-self: start; /* stop grid stretch defeating aspect-ratio */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hit-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pager {
+  margin: 26px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+}
+
+.pager button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--link);
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pager-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.pager-go input {
+  width: 64px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+}
+
+.pager-go button {
+  padding: 5px 12px;
+  color: var(--fg);
+}
+
+.empty {
+  padding: 30px 0;
+  color: var(--muted);
+}
+
+.empty-strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.empty-strong span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* "No results" eyes: a pair of blinking eyes that glance side to side.
+   Fixed light colours on purpose — they read the same in dark and light. */
+.empty-eyes {
+  width: 60px;
+  height: 30px;
+  margin: 0 auto 14px;
+  background:
+    radial-gradient(farthest-side, #10151c 15%, #0000 18%) 0 0 / 50% 100%,
+    radial-gradient(50% 100% at 50% 160%, #f8fafc 95%, #0000) 0 0 / 50% 50%,
+    radial-gradient(50% 100% at 50% -60%, #f8fafc 95%, #0000) 0 100% / 50% 50%;
+  background-repeat: repeat-x;
+  animation: empty-eyes 1.5s infinite linear;
+}
+
+@keyframes empty-eyes {
+  0%,
+  15% {
+    background-position:
+      0 0,
+      0 0,
+      0 100%;
+  }
+
+  20%,
+  40% {
+    background-position:
+      5px 0,
+      0 0,
+      0 100%;
+  }
+
+  45%,
+  55% {
+    background-position:
+      0 0,
+      0 0,
+      0 100%;
+  }
+
+  60%,
+  80% {
+    background-position:
+      -5px 0,
+      0 0,
+      0 100%;
+  }
+
+  85%,
+  100% {
+    background-position:
+      0 0,
+      0 0,
+      0 100%;
+  }
+}
+
+/* On the light theme the white eyes need a dark outline to read. */
+[data-theme="light"] .empty-eyes {
+  filter: drop-shadow(0 0 1px #0b0f14) drop-shadow(0 0 0.5px #0b0f14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty-eyes {
+    animation: none;
+  }
+}
+
+.loading {
+  padding: 26px 0;
+  color: var(--muted);
+}
+
+/* ---------- labelled carousel decks (arkusze) ---------- */
+
+/* The label stays in the content column; the deck below it is full-bleed. */
+.carousel-block {
+  margin: 4px 0 6px;
+}
+
+.carousel-label {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- related whole-paper downloads (drag carousel) ---------- */
+.pdf-carousel {
+  display: flex;
+  gap: 12px;
+  overflow: auto hidden;
+
+  /* Full-bleed so the first/last cards are never clipped by the page padding. */
+  margin: 6px -22px 8px;
+  padding: 16px 22px 18px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 22px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 22px,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 22px,
+    #000 calc(100% - 22px),
+    transparent 100%
+  );
+}
+
+.pdf-carousel[hidden] {
+  display: none;
+}
+
+.pdf-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.pdf-carousel.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.pdf-carousel.dragging .pdf-card {
+  transition: none;
+}
+
+.pdf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 0 auto;
+  width: 190px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--c, var(--accent));
+  background: var(--card);
+  color: var(--fg);
+  text-decoration: none;
+  scroll-snap-align: start;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.pdf-card:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 28%);
+  text-decoration: none;
+}
+
+.pdf-card-emoji {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.pdf-card-label {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* Exact source filename, kept quiet so the bright label stays the heading. */
+.pdf-card-file {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pdf-card-dl {
+  color: var(--c, var(--accent));
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* Collection carousel: the label is a full title, so it may wrap to three
+   lines; the meta line carries subject/level/year and the task count. */
+.book-card .pdf-card-label {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-card-count {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ---------- perceived-speed: stale results, skeletons, progress line ---------- */
+
+/* While a new query is in flight the previous results stay put, dimmed. */
+#list.stale {
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+/* Swapping in a fresh result set crossfades the list instead of re-animating
+   all 20 cards, so the stale→fresh handoff reads as one motion. */
+#list.swap > .hit {
+  animation: none;
+}
+
+#list.swap {
+  animation: list-cross 0.16s ease both;
+}
+
+@keyframes list-cross {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reserve the chrome's height so the deferred facet build can't shift results. */
+.tabs {
+  min-height: 41px;
+}
+
+.filterbar {
+  min-height: 46px;
+}
+
+.skeleton {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--soft);
+}
+
+.skeleton-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.skeleton-bars span {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--soft);
+}
+
+.skeleton-bars span:nth-child(1) {
+  width: 34%;
+}
+
+.skeleton-bars span:nth-child(2) {
+  width: 92%;
+  height: 17px;
+}
+
+.skeleton-bars span:nth-child(3) {
+  width: 70%;
+}
+
+.skeleton-thumb {
+  width: 170px;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+/* Indeterminate bar on the topbar separator: fills from the right towards the
+   left, then retracts to the left. Transform-only, so no layout cost. */
+.loadbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.loadbar[hidden] {
+  display: none;
+}
+
+.loadbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  /* seamless loop (first == last) so the drift never shows a seam */
+  background-image: linear-gradient(90deg, #6f86ff, #9b8cff, #7dd3fc, #9b8cff, #6f86ff);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  box-shadow: 0 0 6px rgb(111 134 255 / 50%);
+
+  /* grows out from the right, shrinks back to the left, colours drifting */
+  animation:
+    loadbar-grow 2.6s cubic-bezier(0.33, 0, 0.2, 1) infinite,
+    loadbar-drift 1.4s linear infinite;
+}
+
+/* grow out slowly from the left, then retract even slower to the right */
+@keyframes loadbar-grow {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  35% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  35.01% {
+    transform-origin: right center;
+  }
+
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}
+
+@keyframes loadbar-drift {
+  from {
+    background-position: 0% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Reduced motion: keep the bar as a simple static progress cue. */
+@media (prefers-reduced-motion: reduce) {
+  .loadbar::after {
+    animation: none !important;
+  }
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 22px;
+  border-top: 1px solid var(--soft);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* ---------- legal pages ---------- */
+.legal-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-back {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.legal {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px 22px 70px;
+}
+
+.legal h1 {
+  font-size: 28px;
+  margin: 0 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.legal h2 {
+  font-size: 18px;
+  margin: 30px 0 8px;
+}
+
+.legal h3 {
+  font-size: 15px;
+  margin: 22px 0 6px;
+}
+
+.legal p,
+.legal li {
+  color: var(--fg);
+}
+
+.legal ul {
+  padding-left: 22px;
+}
+
+.legal li {
+  margin: 5px 0;
+}
+
+.legal code {
+  background: var(--soft);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 13px;
+}
+
+.legal-updated {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+}
+
+.legal th,
+.legal td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.legal th {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.legal pre {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.legal pre code {
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Wide tables/code on legal + docs pages scroll inside their own box instead
+   of forcing the whole page sideways (HIG: Adaptability; WCAG 1.4.10 reflow). */
+.legal table,
+.legal pre {
+  max-width: 100%;
+}
+
+@media (width <= 760px) {
+  .legal table,
+  .legal pre {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Code samples wrap on phones instead of scrolling sideways; curl lines stay
+     readable and copy-pasteable across lines. */
+  .legal pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: hidden;
+  }
+}
+
+.docs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 16px 0;
+}
+
+/* ---------- problem detail ---------- */
+.problem {
+  max-width: 1000px;
+  margin: 26px auto 70px;
+  padding: 0 22px;
+}
+
+.problem-title {
+  font-size: 24px;
+  margin: 6px 0 10px;
+  font-weight: 400;
+}
+
+.back {
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--link);
+  border-radius: 8px;
+  padding: 5px 12px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.problem-no-media {
+  max-width: 680px;
+  margin: 16px 0 0; /* left-aligned with the title above, not centred */
+  text-align: left;
+}
+
+/* Full answer (rendered Markdown/LaTeX, images) inside a search hit. */
+.hit-key-scroll {
+  max-height: 18em;
+  overflow: auto;
+}
+
+.hit-key.md img {
+  max-width: 100%;
+  height: auto;
+}
+
+.problem-media-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.problem-media img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  display: block;
+}
+
+.alt-details {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+}
+
+/* Styled image alt text fallback when image loading fails (Andy Bell technique) */
+img[data-img-loading-error] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: var(--shadow);
+  font-style: italic;
+  content: attr(alt);
+}
+
+.alt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  line-height: 1.3;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.alt-btn::-webkit-details-marker {
+  display: none;
+}
+
+.alt-btn::marker {
+  display: none;
+}
+
+.alt-btn:hover {
+  background: color-mix(in srgb, var(--accent) 22%, var(--card));
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.alt-btn:active {
+  transform: scale(0.94);
+}
+
+.alt-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.alt-popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: min(320px, calc(100vw - 48px));
+  padding: 14px 16px;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  line-height: 1.45;
+  animation: recap-fade 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+  z-index: 10;
+}
+
+.alt-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.alt-popover-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.alt-popover-text {
+  margin: 0 0 8px;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.alt-popover-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: none;
+}
+
+.alt-popover-link:hover {
+  text-decoration: underline;
+}
+
+.problem-section {
+  margin: 0 0 14px;
+}
+
+.problem-section > summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  list-style: none;
+}
+
+.problem-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+.problem-section > summary::before {
+  content: "▸ ";
+}
+
+.problem-section[open] > summary::before {
+  content: "▾ ";
+}
+
+.problem-text p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.primary-link {
+  font-weight: 600;
+}
+
+.solution {
+  margin-top: 12px;
+}
+
+.svg-wrap img {
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* ---------- paper view ---------- */
+.paper-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.paper-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--soft);
+  color: inherit;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
+}
+
+.paper-item.noimg {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.paper-item:hover {
+  text-decoration: none;
+  background: var(--soft);
+}
+
+.paper-item-title {
+  font-size: 16px;
+  color: var(--link);
+  margin: 2px 0 4px;
+}
+
+.paper-item img {
+  width: 150px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.paper-item .hit-snippet {
+  margin: 0 0 6px;
+}
+
+.qnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.qnav .back {
+  margin-bottom: 0;
+}
+
+.source-notice {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+  margin: 6px 0;
+}
+
+.browse-section {
+  margin: 22px 0;
+}
+
+.browse-section h2 {
+  font-size: 14px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.browse-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.browse-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.browse-chip:hover {
+  text-decoration: none;
+  border-color: var(--accent);
+}
+
+.browse-count {
+  color: var(--muted);
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+/* ---------- /browse: filter + grouped papers ---------- */
+.browse-filter {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+
+.browse-filter input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+}
+
+.browse-filter input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.browse-clear {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.browse-clear:hover {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+
+.browse-empty {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+
+.browse-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin: -4px 0 10px;
+}
+
+.browse-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.browse-group {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.browse-group > summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.browse-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.browse-group > summary::after {
+  content: "▾";
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.16s ease;
+}
+
+.browse-group[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.browse-group .paper-list {
+  padding: 0 14px 6px;
+}
+
+.browse-group .paper-item:last-child {
+  border-bottom: 0;
+}
+
+.browse-group .browse-chips {
+  padding: 4px 14px 14px;
+}
+
+/* The chips/papers are display:flex|grid, so [hidden] needs the hard override. */
+.browse-chip[hidden],
+.paper-item[hidden],
+.browse-group[hidden] {
+  display: none !important;
+}
+
+@media (width <= 560px) {
+  .browse-filter {
+    flex-wrap: wrap;
+  }
+
+  .browse-clear {
+    min-height: 44px;
+  }
+
+  .topbar .discord-link {
+    display: inline-flex;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  .topbar-right > * {
+    flex: 0 0 auto;
+  }
+
+  /* The topbar searchbox is only ~130px wide on phones, which truncates
+     every suggestion; the dropdown spans the viewport instead. */
+  .topbar .suggest {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+
+    /* Measured from the live topbar (its height varies by engine/zoom). */
+    top: var(--topbar-h, 57px);
+  }
+
+  /* The focused searchbox's -1px lift would become that fixed panel's
+     containing block, pinning it to the tiny box instead of the viewport. */
+  .searchbox.compact:focus-within {
+    transform: none;
+  }
+}
+
+.hit-updated {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 14px 0 0;
+}
+
+.home-steps {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+
+.home-steps li {
+  margin: 4px 0;
+}
+
+.faq {
+  margin-top: 6px;
+}
+
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 8px 0;
+  background: var(--card);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.faq-item p {
+  margin: 8px 0 0;
+  color: var(--fg);
+}
+
+/* ---------- rendered Markdown (worked solutions) ---------- */
+.md {
+  line-height: 1.55;
+  white-space: normal;
+}
+
+.md p {
+  margin: 0 0 10px;
+}
+
+.md p:last-child {
+  margin-bottom: 0;
+}
+
+.md h3,
+.md h4,
+.md h5,
+.md h6 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+
+.md ul,
+.md ol {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+}
+
+.md li {
+  margin: 3px 0;
+}
+
+.md blockquote {
+  margin: 8px 0;
+  padding: 6px 12px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.md code {
+  background: var(--soft);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 13px;
+}
+
+/* Fenced code samples (e.g. a Python verification) scroll in their own box. */
+.md pre {
+  margin: 10px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.md pre code {
+  background: none;
+  padding: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+}
+
+.md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
+/* Formula/figure images from sources that draw maths as pictures. */
+.md img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.md th,
+.md td {
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.md th {
+  background: var(--soft);
+}
+
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 12px 0;
+}
+
+.md a {
+  color: var(--link);
+}
+
+.md math {
+  font-size: 1.05em;
+}
+
+/* Inline math must stay inline: with overflow, an inline-block's baseline
+   collapses to its bottom margin edge, floating every formula above the
+   text line. A pathological wide formula instead scrolls the whole .md
+   block (only then does the hidden scrollbar appear). */
+.md {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.md::-webkit-scrollbar {
+  display: none;
+}
+
+.md .math-block {
+  display: block;
+  margin: 10px 0;
+  padding: 2px 6px;
+  overflow-x: auto;
+
+  /* Wide equations stay scrollable, but the container's own scrollbar
+     is hidden so every equation doesn't grow its own little bar. */
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.md .math-block::-webkit-scrollbar {
+  display: none;
+}
+
+.md .math-block math {
+  display: block;
+}
+
+.md .math-raw {
+  color: var(--muted);
+}
+
+/* ---------- solution switcher (CSS-only tabs) ---------- */
+.sol-tabs {
+  position: relative;
+}
+
+.sol-tabs > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sol-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.sol-tablist label {
+  cursor: pointer;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sol-link {
+  margin: 12px 0 8px;
+}
+
+.sol-panel {
+  display: none;
+}
+
+.sol-tabs > input:nth-of-type(1):checked ~ .sol-tablist label:nth-of-type(1),
+.sol-tabs > input:nth-of-type(2):checked ~ .sol-tablist label:nth-of-type(2),
+.sol-tabs > input:nth-of-type(3):checked ~ .sol-tablist label:nth-of-type(3),
+.sol-tabs > input:nth-of-type(4):checked ~ .sol-tablist label:nth-of-type(4) {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.sol-tabs > input:nth-of-type(1):checked ~ .sol-panels .sol-panel:nth-child(1),
+.sol-tabs > input:nth-of-type(2):checked ~ .sol-panels .sol-panel:nth-child(2),
+.sol-tabs > input:nth-of-type(3):checked ~ .sol-panels .sol-panel:nth-child(3),
+.sol-tabs > input:nth-of-type(4):checked ~ .sol-panels .sol-panel:nth-child(4) {
+  display: block;
+}
+
+/* The radio inputs are visually hidden but keyboard-focusable; ring the
+   associated squircle so the focus is visible. */
+.sol-tabs > input:nth-of-type(1):focus-visible ~ .sol-tablist label:nth-of-type(1),
+.sol-tabs > input:nth-of-type(2):focus-visible ~ .sol-tablist label:nth-of-type(2),
+.sol-tabs > input:nth-of-type(3):focus-visible ~ .sol-tablist label:nth-of-type(3),
+.sol-tabs > input:nth-of-type(4):focus-visible ~ .sol-tablist label:nth-of-type(4) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (width <= 760px) {
+  .problem-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paper-item img {
+    width: 100px;
+  }
+}
+
+/* With the related panel present the problem column drops to ~530px at
+   1024-1272; the two side-by-side columns leave ~300px each for formulas.
+   Above 1272 the column is wide enough to keep them apart. */
+@media (width <= 1272px) {
+  .problem.has-related .problem-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Narrower desktops: the 170px thumb crowds the ~272px text column. */
+  .hit-thumb {
+    width: 140px;
+  }
+
+  /* The skeleton must preview the same 140px column, or the first load
+     visibly widens the text column when the results land. */
+  .skeleton {
+    grid-template-columns: minmax(0, 1fr) 140px;
+  }
+
+  .skeleton-thumb {
+    width: 140px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The task heading is focused only for AT reading order (tabindex=-1), so the
+   programmatic focus ring is noise — hide it (it flickers on some reloads). */
+.problem-title:focus,
+.problem-title:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (width <= 720px), (hover: none) and (height <= 600px) {
+  .topbar {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .hit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hit-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .support-link {
+    display: none;
+  }
+
+  .topbar .themebtn {
+    display: none;
+  }
+
+  .results-wrap,
+  .problem,
+  .legal,
+  .tabs,
+  .filterbar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* 16px keeps iOS Safari from zooming the sticky topbar on focus. */
+  .searchbox.compact input {
+    font-size: 16px;
+  }
+
+  .themebtn,
+  .tab {
+    min-height: 44px;
+  }
+
+  .themebtn {
+    min-width: 44px;
+  }
+
+  .footer-links a {
+    padding: 6px 4px;
+  }
+
+  /* The tools row must match the 14px results gutter (its 22px desktop gutter
+     would push the filter row 8px wider than the result cards). */
+  .tools {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  /* Squircle axis hack is calibrated for the 22px gutter; with 14px the plain
+     padding aligns it with the results meta. */
+  .tools > .tools-summary {
+    margin-left: 0;
+  }
+
+  /* Full-bleed carousel retracts to the 14px gutter so its border box never
+     pokes past the viewport. */
+  .pdf-carousel {
+    margin-left: -14px;
+    margin-right: -14px;
+    padding-left: 14px;
+    padding-right: 14px;
+    scroll-padding-inline: 14px;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 14px,
+      #000 calc(100% - 14px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 14px,
+      #000 calc(100% - 14px),
+      transparent 100%
+    );
+  }
+
+  /* Skeleton must preview the real 1-column mobile card, or every query
+     visibly reflows when the results land. */
+  .skeleton {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skeleton-thumb {
+    display: none;
+  }
+}
+
+/* On phones a scrollable tabs row gets no scrollbar; an edge fade signals
+   there is more (class set by app.js when the row actually overflows).
+   At 1024-1272 the desktop row overflows too, so the fade is width-free. */
+.tabs {
+  scroll-padding-inline: 14px;
+}
+
+.tabs.overflowing {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 14px,
+    #000 calc(100% - 14px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 14px,
+    #000 calc(100% - 14px),
+    transparent 100%
+  );
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 8px 14px;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  background: var(--card);
+  color: var(--link);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* ---------- 404 ---------- */
+.notfound .brand {
+  gap: 6px;
+}
+
+.notfound-code {
+  margin: 4px 0 0;
+  font-size: clamp(72px, 17vw, 132px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -5px;
+  color: var(--accent);
+  background: linear-gradient(120deg, var(--accent), var(--link));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.notfound-title {
+  font-size: clamp(26px, 5vw, 36px);
+}
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 26px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.btn:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.btn.primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn.primary:hover {
+  filter: brightness(1.06);
+}
+
+/* ---------- motion (eye candy; neutralised by prefers-reduced-motion) ---------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes suggest-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes suggest-fade {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes float-in {
+  from {
+    transform: translateY(10px);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+.searchbox {
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.searchbox:focus-within {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent),
+    var(--shadow);
+  transform: translateY(-1px);
+}
+
+.searchbtn {
+  transition:
+    transform 0.14s ease,
+    background 0.14s ease;
+}
+
+.searchbtn:hover {
+  transform: scale(1.1);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.searchbtn:active {
+  transform: scale(0.94);
+}
+
+/* Fade/slide in, then fade out on close (app.js toggles `.closing` and waits
+   for the animation before hiding, so the panel is never see-through). */
+.suggest:not([hidden]) {
+  animation: suggest-drop 0.15s ease;
+}
+
+.suggest.closing {
+  animation: suggest-fade 0.15s ease forwards;
+  pointer-events: none;
+}
+
+.brand,
+.home .searchbox,
+.tagline,
+.hint,
+.home-stats {
+  animation: float-in 0.2s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.brand {
+  animation-delay: 0s;
+}
+
+.home .searchbox {
+  animation-delay: 0.03s;
+}
+
+.tagline {
+  animation-delay: 0.05s;
+}
+
+.hint {
+  animation-delay: 0.07s;
+}
+
+.home-stats {
+  animation-delay: 0.09s;
+}
+
+/* The learning cue no longer slides up on load — it sits still. */
+
+.hit {
+  animation: rise-in 0.26s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 26ms);
+}
+
+.tab,
+.pager button,
+.btn,
+.filterbar select,
+.browse-chip,
+.paper-item {
+  transition:
+    transform 0.14s ease,
+    border-color 0.14s ease,
+    background 0.14s ease,
+    color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.tab:hover {
+  color: var(--fg);
+}
+
+.pager button:hover:not(:disabled),
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.pager button:active:not(:disabled),
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.paper-item:hover {
+  transform: translateX(2px);
+}
+
+/* ---------- HIG ergonomics: press states + comfortable hit targets ---------- */
+
+/* Every custom control reacts visibly to press (HIG: Buttons). */
+.tab:active,
+.suggest-item:active,
+.paper-item:active,
+.browse-chip:active,
+.pager button:active:not(:disabled),
+.filterbar .clear:active,
+.filterbar select:active,
+.support-link:active,
+.legal-back:active,
+.themebtn:active,
+.searchbtn:active,
+.hit-title a:active,
+.hit-actions summary:active,
+.problem-section > summary:active,
+.learn-cue-main:active,
+.learn-subj:active,
+.learn-combo-opt:active {
+  opacity: 0.8;
+}
+
+.bento-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.learn-gbtn:active {
+  transform: scale(0.97);
+}
+
+a:active {
+  opacity: 0.85;
+}
+
+/* Interactive elements that weren't obviously clickable. */
+.filterbar .clear,
+.hit-actions summary,
+.problem-section > summary,
+.pager button:not(:disabled),
+.filterbar select {
+  cursor: pointer;
+}
+
+/* Tighten the gap between the "N zadań dla …" meta and the first result. */
+#list > .hit:first-child {
+  padding-top: 8px;
+}
+
+/* On touch/coarse pointers give every control a >=44x44pt hit region and
+   lift control text to 16px so iOS doesn't zoom on focus
+   (HIG: Buttons / Accessibility). Desktop density is untouched. */
+@media (pointer: coarse) {
+  .discord-link,
+  .themebtn,
+  .searchbtn,
+  .learn-close,
+  .learn-cue-x,
+  .learn-cue-main,
+  .pager button,
+  .filterbar .clear,
+  .menu-btn,
+  .back,
+  .tools-summary,
+  .sol-tablist label,
+  .alt-btn,
+  .faq-item summary {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .panel-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .suggest-item,
+  .learn-subj,
+  .learn-combo-opt,
+  .learn-gbtn,
+  .tab,
+  .paper-item,
+  .browse-chip,
+  .filterbar select,
+  .footer-links a,
+  .support-link,
+  .legal-back,
+  .problem-section > summary {
+    min-height: 44px;
+  }
+
+  /* Result-card actions (PDF link, "Zapytaj AI", answer details) grow a real
+     tap row on touch; inline-flex keeps the row wrapping naturally. */
+  .hit-actions a,
+  .hit-actions summary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* The title link is the card's primary target (the whole card is a
+     stretched link); give it a real tap row too. */
+  .hit-title a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* Docs/404 action buttons ride the same 44px row as the other controls. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* 44px rows must center their label/caret, not leave the text top-aligned.
+     Inline-flex also removes the native disclosure marker, so hide it on
+     desktop's markerless problem-section caret too. */
+  .problem-section > summary,
+  .faq-item summary,
+  .sol-tablist label {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .faq-item summary {
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Tag squircles stay compact on touch: a 44px squircle reads as a broken layout. */
+  .topic-pill {
+    min-height: 28px;
+    padding: 3px 10px;
+    border-radius: 7px;
+  }
+
+  .footer-links a,
+  .support-link,
+  .legal-back {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .learn-cue-main {
+    padding: 4px 2px;
+  }
+
+  input,
+  select,
+  textarea,
+  .filterbar select {
+    font-size: 16px;
+  }
+
+  /* Class selectors beat the bare `input` rule above; iOS zooms on focus
+     below 16px, so the compact/browse inputs need the explicit override. */
+  .searchbox.compact input,
+  .browse-filter input {
+    font-size: 16px;
+  }
+}
+
+/* ==========================================================================
+   Premium pass — wisemedia.io "premium mechanics" applied to matura.lol:
+   a modular type scale, an 8pt spatial rhythm, capped reading measure,
+   one restrained accent, and fast (150–250ms) ease-out interaction motion.
+   (No gloss/glass — the flat dark identity stays.)
+   ========================================================================== */
+
+/* ---- Typography: one scale, real hierarchy ---- */
+body {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+
+.logo {
+  font-size: var(--fs-hero);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.tagline {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  max-width: var(--measure);
+  margin: var(--sp-3) 0 0;
+}
+
+.hint,
+.home-stats {
+  font-size: var(--fs-ui);
+}
+
+.problem-title {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  margin: var(--sp-1) 0 var(--sp-2);
+}
+
+.legal h1 {
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.browse-section h2 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.notfound-title {
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hit-title {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+}
+
+.paper-item-title {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Keep prose inside a readable measure; headings can run wider. */
+.md,
+.hit-snippet,
+.legal p,
+.legal li,
+.browse-note,
+.home-steps {
+  max-width: var(--measure);
+}
+
+.md {
+  line-height: 1.65;
+}
+
+/* ---- Spacing: 8pt rhythm with generous section gaps ---- */
+.home {
+  padding: calc(50dvh - 190px) 24px 0;
+}
+
+.brand {
+  gap: var(--sp-2);
+}
+
+.searchbox {
+  margin-top: var(--sp-3);
+  border-radius: var(--radius-md);
+}
+
+.home-stats {
+  margin-top: var(--sp-2);
+}
+
+.results-wrap,
+.results-cols {
+  margin: var(--sp-1) auto var(--sp-12);
+}
+
+.problem {
+  margin: var(--sp-4) auto var(--sp-12);
+}
+
+.paper-list {
+  margin-top: var(--sp-3);
+}
+
+.browse-section {
+  margin: var(--sp-8) 0;
+}
+
+.discover-heading {
+  margin: var(--sp-8) 0 var(--sp-4);
+}
+
+.footer {
+  padding: var(--sp-4) var(--sp-3);
+}
+
+/* ---- Surfaces: consistent radius, softer borders, one accent ---- */
+.related-box,
+.bento-card,
+.suggest,
+.searchbox,
+.paper-item {
+  border-color: color-mix(in srgb, var(--line) 82%, transparent);
+}
+
+.related-box,
+.paper-item,
+.hit-thumb img,
+.problem-media img,
+.solution-image {
+  border-radius: var(--radius-md);
+}
+
+/* ---- Motion: fast, consistent ease-out feedback ---- */
+.tab,
+.pager button,
+.btn,
+.filterbar select,
+.browse-chip,
+.paper-item,
+.topic-pill,
+.related-card,
+.searchbtn,
+.searchbox,
+.suggest-item,
+.footer-links a,
+.support-link,
+.legal-back {
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease);
+}
+
+/* The decorative search morph ran on every query; keep it brisk. */
+.searchbtn svg,
+.searchbtn::after {
+  transition-duration: 0.2s, 0.2s;
+  transition-timing-function: var(--ease);
+}
+
+/* ---------- mobile overrides that must beat the premium pass ----------
+   The premium block above re-declares .home/.logo after the early media
+   queries, so any ≤720 rule fighting it has to live here, at the end. */
+@media (width <= 720px), (hover: none) and (height <= 600px) {
+  /* The hero's desktop calc(12vh + 112px) top padding eats half a small
+     phone screen; content is centered by the flex column, so just a modest
+     inset suffices. */
+  .home {
+    padding-top: 56px;
+  }
+
+  /* Keep both logo-flip faces the same size on phones (premium clamps the
+     front face to 36px minimum, which dwarfs the 32px back face). The 404
+     title is also a .logo but keeps its own clamp. */
+  .brand > .logo:not(.notfound-title),
+  .brand .logo-back {
+    font-size: 32px;
+  }
+
+  /* Mobile 1-column cards are ~470px tall (full-width 4/3 thumb + text);
+     the desktop 240px hint made off-screen cards grow the scrollbar. */
+  .hit {
+    contain-intrinsic-size: auto 480px;
+  }
+}
+
+/* Short landscape phones: the 74dvh hero leaves no room for the content
+   column; let it scroll naturally instead of clipping. */
+@media (height <= 500px) {
+  .home {
+    min-height: auto;
+  }
+}
+
+/* ==========================================================================
+   Mobile app shell — bottom tab bar + "Więcej" sheet (phones ≤720px).
+   Desktop never shows the bar; the topbar kebab + home menu stay for wider
+   viewports. Content gets a bottom pad so the fixed bar never covers it.
+   ========================================================================== */
+.apptabbar,
+.apptab-menu {
+  display: none;
+}
+
+@media (width <= 720px), (hover: none) and (height <= 600px) {
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom) + var(--browser-inset, 0px));
+  }
+
+  /* ---- the bar ---- */
+  .apptabbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--browser-inset, 0);
+    z-index: 60;
+    gap: 2px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+
+  .apptab {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    min-height: 48px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font:
+      500 10.5px/1.2 "Noto Sans",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      Ubuntu,
+      Arial,
+      sans-serif;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: color var(--dur) var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .apptab svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+
+  .apptab:active {
+    opacity: 0.7;
+  }
+
+  .apptab[data-active="true"] {
+    color: var(--accent);
+  }
+
+  .apptab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  /* ---- "Więcej": bottom-sheet menu above the bar ---- */
+  .apptab-menu {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(66px + env(safe-area-inset-bottom) + var(--browser-inset, 0px));
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 -10px 32px rgb(0 0 0 / 40%);
+  }
+
+  .apptab-menu[hidden] {
+    display: none;
+  }
+
+  .apptab-menu.reveal {
+    animation: apptab-sheet 0.24s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  .apptab-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    color: var(--fg);
+    font-size: 16px;
+    text-decoration: none;
+  }
+
+  .apptab-menu a:hover {
+    background: var(--soft);
+    text-decoration: none;
+  }
+
+  .apptab-menu a:active {
+    opacity: 0.75;
+  }
+
+  @keyframes apptab-sheet {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .apptab-menu.closing {
+    animation: apptab-sheet-out 0.18s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  }
+
+  @keyframes apptab-sheet-out {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* ---- mobile chrome trims: kebab + learn cue move into the bar ---- */
+  .topbar .menu,
+  .home-menu,
+  /* The home flame is redundant on phones — learning lives in the Nauka tab
+     (the floating topbar-cue squircle keeps the FAB slot, moved up to clear the
+     tab bar). */
+  #learn-cue {
+    display: none;
+  }
+
+  /* The floating "Tryb nauki" squircle is removed on phones: learning lives in
+     the Nauka tab, so no flame hovers over the other views. The doubled class
+     beats learn.css's `.learn-cue { display: inline-flex }`. */
+  .topbar-cue.topbar-cue {
+    display: none;
+  }
+
+  /* ---- traffic stats become a left-edge drawer opened by an arrow tab ---- */
+  .home-bento {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    z-index: 55;
+    width: min(320px, 84vw);
+    max-width: none;
+    margin: 0;
+    text-align: left;
+    transform: translateX(-100%);
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+    will-change: transform;
+  }
+
+  .home-bento.open {
+    transform: none;
+  }
+
+  /* The card scrolls instead of the drawer, so the arrow tab can overflow. */
+  .home-bento .bento-ticker-card {
+    max-height: calc(100dvh - 150px);
+    overflow-y: auto;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .home-bento-toggle {
+    display: flex;
+    position: absolute;
+    top: 50%;
+    right: -34px;
+    transform: translateY(-50%);
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 58px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-left: 0;
+    border-radius: 0 12px 12px 0;
+    background: var(--card);
+    color: var(--muted);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+
+  .home-bento-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  .home-bento.open .home-bento-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .home-bento-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---- app-like home hero: tighter, search forward ---- */
+  .home {
+    padding-top: calc(50dvh - 150px);
+  }
+
+  .brand-mark {
+    width: 56px;
+    height: 56px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .searchbox {
+    margin-top: 18px;
+  }
+
+  /* Result titles get a touch more presence on small screens. */
+  .hit-title {
+    font-size: 1.0625rem;
+  }
+}
+
+/* ---------- view transitions ----------
+   Fade each top-level view in as it becomes the active screen (SPA sections
+   re-animate whenever they're re-shown; server pages animate on load). */
+#home:not(.hidden),
+#results:not(.hidden),
+.problem:not(.hidden),
+.stats,
+.browse {
+  animation: view-enter 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- touch: no sticky hover ----
+   On tap-only devices a tapped element keeps its :hover styles until you tap
+   somewhere else, which reads as a stuck "activated" item you can't unclick.
+   Neutralize the hover motion/filter feedback on touch so taps never leave
+   interactive elements looking stuck. */
+@media (hover: none) {
+  .apptab:hover,
+  .btn:hover,
+  .searchbtn:hover,
+  .browse-chip:hover,
+  .paper-item:hover,
+  .hit:hover,
+  .kpi:hover,
+  .bento-card:hover,
+  .history-card:hover,
+  .bar-row:hover,
+  .rank-row:hover,
+  .carousel-arrow:hover,
+  .carousel-dot:hover,
+  .stats-run:hover,
+  .stats-ghost:hover,
+  .stats-zoom:hover,
+  .learn-gbtn:hover,
+  .learn-close:hover,
+  .topic-pill:hover,
+  .pager button:hover:not(:disabled) {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Collection pages: table of contents, chapter → section → task. */
+.book-meta {
+  color: var(--muted);
+  margin: 4px 0 12px;
+  font-size: 14px;
+}
+
+.book-toc .book-chapter {
+  margin: 8px 0;
+}
+
+.book-toc .book-chapter > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.book-section {
+  font-size: 14px;
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.book-tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.book-task {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.book-task-title {
+  font-weight: 600;
+  color: var(--link);
+  margin-right: 8px;
+}
+
+.book-page {
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-right: 8px;
+}
+
+.book-subs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.book-task .hit-snippet {
+  margin: 4px 0 0;
+}

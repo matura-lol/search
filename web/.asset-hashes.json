@@ -1,0 +1,46 @@
+{
+ "app.js": {
+  "sha": "0cc4fc1c2865c5d54efa45d269d882d97723cbbf3e10870039e42f2f632c473a",
+  "v": 105
+ },
+ "apptab.js": {
+  "sha": "ee6e95094151336a60c746bbcc93694a2ce133a53c38c9a1ce7e203300c450f1",
+  "v": 16
+ },
+ "browse.js": {
+  "sha": "d09b74953d2e53b33405e750126616f2abd07b79c1a115ab4ca7b796cdef5764",
+  "v": 5
+ },
+ "learn-flag.js": {
+  "sha": "6f27815120590cba4d3081b13b74459ee46b59e4667a498e3d7b5eda029f1a73",
+  "v": 5
+ },
+ "learn.css": {
+  "sha": "6dd4c3ead3718b95649316f68be0c51fb9a88b4af55dc8da97b67405f7a379c6",
+  "v": 82
+ },
+ "learn.js": {
+  "sha": "daa370470775c4f524e78b9b9a75a1e1b2929dda50d94325a2f47489a148cc72",
+  "v": 38
+ },
+ "statystyka.css": {
+  "sha": "d4b7b5ddb2d755b0b047a1a6356c0b6c069edee0e26192814f8181eae16c70d0",
+  "v": 19
+ },
+ "statystyka.js": {
+  "sha": "a20577ac0827aba93d818e9a603372455d8a6c2808f5cdc907b328edde2f330e",
+  "v": 17
+ },
+ "style.css": {
+  "sha": "18bdb4a025ef9f083882a44a46e3625b9be7c3624b6dddaf606919d2fdab4a0b",
+  "v": 177
+ },
+ "theme.js": {
+  "sha": "539df576520a2203950651480cde2238df5d4e2033bb8cadadc7b0f0b2da597a",
+  "v": 5
+ },
+ "topbar.js": {
+  "sha": "157c36effed9c560a9f23df8035da9a58104d79e4efb277eef9a3a8426fd40a7",
+  "v": 5
+ }
+}

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Dokumentacja · matura.lol</title>
+    <meta
+      name="description"
+      content="Dokumentacja matura.lol: otwarte REST API i serwer MCP do wyszukiwania zadań szkolnych i egzaminacyjnych."
+    />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161a" />
+    <link rel="canonical" href="https://matura.lol/docs" />
+    <link
+      rel="search"
+      type="application/opensearchdescription+xml"
+      href="/opensearch.xml"
+      title="matura.lol"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/theme.js?v=5"></script>
+    <link rel="stylesheet" href="/style.css?v=177" />
+    <link rel="stylesheet" href="/learn.css?v=82" />
+  </head>
+  <body>
+    <a class="visually-hidden skip-link" href="#main">Przejdź do treści</a>
+    <header class="legal-topbar">
+      <a class="logo-mark" id="home-link" href="/" aria-label="matura.lol — strona główna">
+        <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="15" fill="#3b82f6" />
+          <circle cx="28" cy="28" r="12" fill="none" stroke="#fff" stroke-width="5" />
+          <path d="M37 37 L49 49" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      </a>
+      <a class="legal-back" href="/">← wróć</a>
+    </header>
+
+    <main class="legal" id="main" tabindex="-1">
+      <h1>Dokumentacja</h1>
+      <p class="legal-updated">REST API i MCP · ostatnia aktualizacja: 2026-09-14</p>
+
+      <p>
+        matura.lol to wyszukiwarka zadań szkolnych i egzaminacyjnych. Poniżej opisane są dwa sposoby
+        dostępu do danych: <strong>REST API</strong> oraz serwer <strong>MCP</strong> (Model Context
+        Protocol). Oba są publiczne, tylko do odczytu i korzystają z tej samej logiki co interfejs.
+      </p>
+
+      <h2>REST API</h2>
+      <p>
+        Bazowy adres: <code>https://matura.lol</code>. API nie wymaga klucza, jest tylko do odczytu,
+        a CORS jest otwarty (<code>Access-Control-Allow-Origin: *</code>).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Metoda</th>
+            <th>Ścieżka</th>
+            <th>Opis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GET</td>
+            <td><code>/api</code></td>
+            <td>Katalog endpointów (JSON)</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/api/openapi.json</code></td>
+            <td>Pełny schemat OpenAPI 3</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/api/health</code></td>
+            <td>Liczba rekordów w korpusie</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/api/facets</code></td>
+            <td>Przedmioty, kategorie, poziomy, typy zadań, lata (+ liczby)</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/api/search?q=…</code></td>
+            <td>Wyszukiwanie pełnotekstowe</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/api/paper/{paper_id}</code></td>
+            <td>Metadane arkusza i <strong>wszystkie</strong> jego zadania</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/api/question/{question_id}</code></td>
+            <td>Jedno zadanie: treść, klucz/rozwiązanie, strony źródłowe</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/pdf/{paper_id}</code></td>
+            <td>Oryginalny arkusz PDF</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td><code>/source/{paper_id}/{page}</code></td>
+            <td>Render strony źródłowej (PNG)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Parametry <code>/api/search</code></h3>
+      <p>
+        <code>q</code> (słowa po polsku, przedrostkowo — <code>ciag</code> pasuje do
+        <code>ciąg</code>; przeszukiwane są też rozwiązania) oraz opcjonalnie <code>subject</code>,
+        <code>category</code>,
+        <code>level</code> (<code>podstawowa</code>/<code>rozszerzona</code>), <code>ptype</code>,
+        <code>topic</code> (dział z <code>/api/facets</code>),
+        <code>has</code> (<code>solution</code>/<code>answer</code> — tylko zadania z rozwiązaniem
+        lub kluczem), <code>year</code>,
+        <code>sort</code> (<code>relevance</code>/<code>year</code>), <code>page</code> i
+        <code>limit</code> (maks. 100). Zduplikowane (błędnie opisane) arkusze są domyślnie ukryte;
+        <code>include_duplicates=1</code> je pokaże.
+      </p>
+      <pre><code>curl 'https://matura.lol/api/search?q=ciag%20geometryczny&amp;subject=matematyka&amp;year=2024&amp;limit=20'</code></pre>
+
+      <h3>Liczenie: <code>count</code></h3>
+      <p>
+        Dodaj <code>count=subject|category|level|ptype|year|month|variant|topic</code>, żeby zamiast
+        listy wyników dostać liczby dla każdej wartości. Odpowiedź zawiera wtedy tablicę
+        <code>counts</code> z polami <code>id</code>, <code>label</code> i <code>count</code>, a
+        <code>total</code> to suma dopasowanych zadań. Wszystkie filtry (<code>q</code>,
+        <code>subject</code>, <code>category</code>, …) działają jak zwykle, więc można policzyć np.
+        trend roczny dla jednego przedmiotu. Gotowy interfejs:
+        <a href="/statystyka">matura.lol/statystyka</a>.
+      </p>
+      <pre><code>curl 'https://matura.lol/api/search?subject=matematyka&amp;category=matura&amp;count=year'</code></pre>
+
+      <h2>Składnia zapytań (operatory)</h2>
+      <p>
+        W polu wyszukiwania działają operatory w stylu SearXNG. Można ich też użyć w
+        <code>/api/search?q=</code>, więc nadają się do linków i skryptów.
+      </p>
+
+      <h3><code>!bang</code> — filtr przedmiotu, kategorii, poziomu i typu</h3>
+      <p>
+        Poprzedź słowo znakiem <code>!</code>, aby ustawić filtr. Operatory można łączyć, np.
+        <code>!mat !pr funkcje</code> szuka zadań z matematyki na poziomie rozszerzonym.
+        <code>!matura</code> (kategoria) to nie to samo co <code>!matematyka</code> (przedmiot).
+        Krótsze i dłuższe formy są równoważne (<code>!mat</code> = <code>!matematyka</code>).
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Przykład</th>
+            <th>Znaczenie</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>!mat</code>, <code>!matematyka</code></td>
+            <td>przedmiot: matematyka</td>
+          </tr>
+          <tr>
+            <td><code>!bio</code>, <code>!chemia</code>, <code>!fiz</code>, <code>!geo</code></td>
+            <td>przedmiot: biologia, chemia, fizyka, geografia</td>
+          </tr>
+          <tr>
+            <td><code>!hist</code>, <code>!wos</code>, <code>!pol</code>, <code>!ang</code></td>
+            <td>przedmiot: historia, WOS, język polski, język angielski</td>
+          </tr>
+          <tr>
+            <td><code>!inf</code>, <code>!fil</code>, <code>!zawodowy</code></td>
+            <td>przedmiot: informatyka, filozofia, egzamin zawodowy</td>
+          </tr>
+          <tr>
+            <td><code>!matura</code>, <code>!probna</code></td>
+            <td>kategoria: matura, matura próbna</td>
+          </tr>
+          <tr>
+            <td><code>!osmo</code>, <code>!gim</code></td>
+            <td>kategoria: egzamin ósmoklasisty, egzamin gimnazjalny</td>
+          </tr>
+          <tr>
+            <td><code>!informator</code>, <code>!zbiory</code></td>
+            <td>kategoria: informator maturalny, zbiory zadań</td>
+          </tr>
+          <tr>
+            <td><code>!pp</code>, <code>!pr</code></td>
+            <td>poziom: podstawowa, rozszerzona</td>
+          </tr>
+          <tr>
+            <td><code>!zamkniete</code>, <code>!otwarte</code>, <code>!tf</code></td>
+            <td>typ zadania: zamknięte, otwarte, prawda/fałsz</td>
+          </tr>
+          <tr>
+            <td><code>!odpowiedz</code>, <code>!rozwiazanie</code></td>
+            <td>tylko zadania z kluczem odpowiedzi / rozwiązaniem</td>
+          </tr>
+          <tr>
+            <td><code>!najnowsze</code></td>
+            <td>sortowanie od najnowszych</td>
+          </tr>
+          <tr>
+            <td><code>!pdf</code>, <code>!arkusz</code></td>
+            <td>pokaż też karty całych arkuszy do pobrania</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Nieznany bang (np. <code>!cokolwiek</code>) jest traktowany jak zwykłe słowo. Pełną listę
+        wartości filtrów znajdziesz w <a href="/api/facets"><code>/api/facets</code></a
+        >, a podpowiedzi bangów zwraca <a href="/api/suggest"><code>/api/suggest</code></a
+        >.
+      </p>
+
+      <h3>Pozostałe operatory</h3>
+      <ul>
+        <li>
+          <code>"ciąg geometryczny"</code> — wymagana fraza: słowa muszą stać obok siebie (odmiana
+          jest tolerowana).
+        </li>
+        <li>
+          <code>-pochodna</code> lub <code>-"pole trójkąta"</code> — wyklucza wyniki zawierające
+          dane słowo/frazę.
+        </li>
+        <li>
+          <code>!! ciąg geometryczny</code> — „feeling lucky": od razu przechodzi do pierwszego
+          wyniku (albo <code>/lucky?q=</code>).
+        </li>
+      </ul>
+      <pre><code>https://matura.lol/?q=!mat !pr "ciąg geometryczny" -pochodna
+https://matura.lol/lucky?q=!! fotosynteza</code></pre>
+
+      <h3>Wyszukiwarka w przeglądarce (OpenSearch)</h3>
+      <p>
+        Możesz dodać matura.lol jako wyszukiwarkę w przeglądarce: opis OpenSearch jest pod
+        <a href="/opensearch.xml"><code>/opensearch.xml</code></a
+        >, a podpowiedzi dostarcza <a href="/api/suggest"><code>/api/suggest</code></a
+        >. Wiele przeglądarek wykrywa go automatycznie z <code>&lt;link rel="search"&gt;</code> na
+        stronie głównej.
+      </p>
+
+      <h2>Agregacje i podświetlanie (styl Elasticsearch)</h2>
+      <p>
+        Do <code>/api/search</code> możesz dodać <code>aggs=&lt;json&gt;</code>, żeby policzyć
+        rozkłady po tym samym zbiorze wyników. Obsługiwane są <code>terms</code> (np. przedmioty),
+        <code>histogram</code> / <code>date_histogram</code> (np. lata), <code>stats</code>,
+        <code>cardinality</code>, <code>range</code>, <code>percentiles</code> oraz zagnieżdżony
+        <code>filter</code>. Odpowiedź zawiera obiekt <code>aggregations</code> w formacie
+        Elasticsearch (<code>buckets</code>/<code>doc_count</code>/<code>values</code>), a każdy
+        kubełek <code>terms</code> ma też czytelną etykietę <code>label</code>.
+      </p>
+      <pre><code>curl 'https://matura.lol/api/search?subject=matematyka&amp;aggs=%7B%22lata%22%3A%7B%22histogram%22%3A%7B%22field%22%3A%22year%22%2C%22interval%22%3A5%7D%7D%7D'</code></pre>
+      <p>
+        <code>highlight=1</code>, <code>highlight=text,solution</code> albo obiekt JSON dodaje do
+        każdego wyniku pole <code>highlight</code> (pole → lista fragmentów z
+        <code>&lt;em&gt;</code>). <code>fields=id,text,answer</code> zawęża zwracane pola wyniku
+        (odpowiednik <code>_source</code>); <code>id</code> i <code>paper_id</code> są zawsze
+        zwracane.
+      </p>
+
+      <h2>MCP (agenci i asystenci)</h2>
+      <p>
+        Serwer MCP działa pod <code>https://matura.lol/mcp</code> (streamable HTTP, bez sesji,
+        odpowiedzi JSON). Udostępnia narzędzia: <code>search_questions</code>,
+        <code>get_question</code>, <code>get_paper</code> i <code>list_facets</code>. Korzystają one
+        z tej samej logiki co API, więc wyniki są zawsze spójne.
+      </p>
+      <pre><code>claude mcp add --transport http matura https://matura.lol/mcp</code></pre>
+      <p>Lokalnie, po stdio (np. Claude Desktop, po zainstalowaniu projektu):</p>
+      <pre><code>{
+  "mcpServers": {
+    "matura": {"command": "uv", "args": ["run", "search-matugen", "mcp"]}
+  }
+}</code></pre>
+
+      <h2>Mniej żądań</h2>
+      <ul>
+        <li>
+          Potrzebujesz całego arkusza → jedno <code>/api/paper/{paper_id}</code> zamiast
+          stronicowania.
+        </li>
+        <li>Potrzebujesz jednego zadania → <code>/api/question/{question_id}</code>.</li>
+        <li>
+          Wyniki wyszukiwania zawierają już identyfikatory, fragmenty, odpowiedzi i adresy obrazków
+          — pobieraj szczegóły tylko dla trafień, których naprawdę użyjesz.
+        </li>
+        <li>Cache'uj odpowiedzi; dane zmieniają się dopiero po przeładowaniu korpusu.</li>
+      </ul>
+
+      <h2>Odkrywanie dla agentów</h2>
+      <ul>
+        <li>
+          <a href="/llms.txt"><code>/llms.txt</code></a> — krótka wskazówka dla LLM-ów.
+        </li>
+        <li>
+          <a href="/agents.md"><code>/agents.md</code></a> — instrukcja dla agentów (endpointy,
+          przykłady, mniej żądań).
+        </li>
+        <li>
+          <a href="/api/openapi.json"><code>/api/openapi.json</code></a> — schemat OpenAPI.
+        </li>
+        <li>
+          <code>/robots.txt</code> — zezwala agentom na <code>/api/</code> i <code>/mcp</code>,
+          blokuje <code>/*?q=</code>.
+        </li>
+      </ul>
+
+      <h2>Uwagi o korpusie i źródłach</h2>
+      <ul>
+        <li>
+          Główną część stanowią oficjalne arkusze CKE i OKE; korpus obejmuje również zadania ze
+          szkolnych zbiorów zadań (kategoria <code>zbiory</code>).
+        </li>
+        <li>
+          Tekst pochodzi z warstwy tekstowej PDF lub OCR, po polsku; diakrytyki są składane na
+          potrzeby wyszukiwania.
+        </li>
+        <li>
+          Pochodzenie odpowiedzi i rozwiązań (<code>source</code> / <code>solution_source</code>):
+          <code>"ocr"</code> to oficjalny klucz CKE; <code>"site"</code> i <code>"matugen"</code>
+          dostarczają nieoficjalne rozwiązania i odpowiedzi ze zbiorów zadań;
+          <code>source = "ai"</code> oznacza rozwiązania wygenerowane modelem tam, gdzie
+          nie ma oficjalnego klucza CKE — zaznaczaj to, cytując.
+        </li>
+        <li>
+          Zadania z arkuszy mają <code>paper_id</code>, <code>page_from</code> oraz odwołania do
+          źródłowego PDF; zadania ze zbiorów zawierają działy tematyczne.
+        </li>
+      </ul>
+      <h2>Tryb nauki</h2>
+      <p>
+        Nauka na stronie głównej (fiszki z powtórkami SM-2, szybka powtórka i trening przekrojowy)
+        działa w całości w Twojej przeglądarce. Jeśli ją wyłączyłeś, możesz włączyć ją ponownie
+        tutaj.
+      </p>
+      <p><button type="button" class="btn" id="enable-learn">Włącz tryb nauki</button></p>
+
+      <h2>Panele wyników i statystyk</h2>
+      <p>
+        <strong>Recap</strong>, <strong>Podobne zadania</strong> oraz
+        <strong>Statystyki ruchu</strong> możesz ukryć przyciskiem ×. Jeśli je ukryjesz, włączysz je
+        ponownie tutaj (odśwież stronę po zmianie).
+      </p>
+      <p class="docs-actions">
+        <button type="button" class="btn" id="enable-recap">Włącz recap</button>
+        <button type="button" class="btn" id="enable-related">Włącz podobne zadania</button>
+        <button type="button" class="btn" id="enable-stats">Włącz statystyki ruchu</button>
+      </p>
+    </main>
+
+    <footer class="footer">
+      <span
+        >matura.lol · źródła: arkusze CKE i OKE (2002-2026). Treści edukacyjne. Serwis nieoficjalny,
+        niepowiązany z CKE ani OKE.</span
+      >
+      <nav class="footer-links">
+        <a href="https://discord.gg/UBMVWXDJwU" target="_blank" rel="noopener"
+          >Wsparcie na Discordzie</a
+        >
+        <a href="/privacy">Polityka prywatności</a>
+        <a href="/terms">Regulamin</a>
+        <a href="/legal">Nota prawna</a>
+        <a href="/browse">Przeglądaj arkusze</a>
+        <a href="/about">O projekcie</a>
+        <a href="/docs" aria-current="page">Dokumentacja</a>
+      </nav>
+    </footer>
+    <script src="/learn-flag.js?v=5"></script>
+    <script src="/learn.js?v=38"></script>
+    <script src="/apptab.js?v=16"></script>
+  </body>
+</html>

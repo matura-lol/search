@@ -1,0 +1,22 @@
+{
+  "name": "matura-lol-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lint + format tooling for the vanilla-JS frontend in web/ (Oxlint/Oxfmt, Stylelint, HTMLHint).",
+  "type": "module",
+  "scripts": {
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "lint:js": "oxlint web",
+    "lint:css": "stylelint \"web/**/*.css\"",
+    "lint:html": "htmlhint \"web/**/*.html\"",
+    "format": "oxfmt web && stylelint \"web/**/*.css\" --fix",
+    "format:check": "oxfmt --check web"
+  },
+  "devDependencies": {
+    "htmlhint": "^1.9.2",
+    "oxfmt": "^0.72.0",
+    "oxlint": "^1.87.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0"
+  }
+}

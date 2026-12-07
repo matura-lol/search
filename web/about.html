@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>O projekcie matura.lol — skąd dane i jak powstają rozwiązania</title>
+    <meta
+      name="description"
+      content="Czym jest matura.lol, skąd pochodzą zadania i klucze odpowiedzi, jak oznaczamy rozwiązania AI i jak zgłosić błąd."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161a" />
+    <link rel="canonical" href="https://matura.lol/about" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="O projekcie matura.lol" />
+    <meta
+      property="og:description"
+      content="Skąd pochodzą zadania i klucze odpowiedzi oraz jak oznaczamy rozwiązania AI."
+    />
+    <meta property="og:url" content="https://matura.lol/about" />
+    <meta property="og:site_name" content="matura.lol" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/theme.js?v=5"></script>
+    <link rel="stylesheet" href="/style.css?v=177" />
+    <link rel="stylesheet" href="/learn.css?v=82" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "O projekcie matura.lol",
+        "url": "https://matura.lol/about",
+        "inLanguage": "pl-PL",
+        "publisher": { "@type": "Organization", "name": "matura.lol", "url": "https://matura.lol/" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Czym jest matura.lol?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bezpłatna wyszukiwarka zadań szkolnych i egzaminacyjnych: matury, egzaminu ósmoklasisty, zbiorów zadań oraz arkuszy próbnych. Wpisujesz słowa z zadania albo filtrujesz po przedmiocie, roku, poziomie i dziale."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Skąd pochodzą zadania?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Głównie z oficjalnych arkuszy CKE i OKE, a także ze zbiorów zadań szkolnych. Tekst czytamy z warstwy tekstowej PDF lub OCR."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy klucze i rozwiązania są oficjalne?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Klucze oznaczone jako CKE są oficjalne. Odpowiedzi z innych serwisów są opisane jako nieoficjalne, a rozwiązania AI mają plakietkę AI i mogą zawierać błędy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy korzystanie jest bezpłatne?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tak. Serwis nie wymaga konta, nie wyświetla reklam i nie ustawia ciasteczek śledzących."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Jak szybko znaleźć zadanie?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Wpisz charakterystyczne słowa z treści, np. logarytm albo fotosynteza, i zawęź wyniki filtrami: przedmiot, rok, poziom, typ arkusza i dział."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="visually-hidden skip-link" href="#main">Przejdź do treści</a>
+    <header class="legal-topbar">
+      <a class="logo-mark" href="/" aria-label="matura.lol — strona główna">
+        <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="15" fill="#3b82f6" />
+          <circle cx="28" cy="28" r="12" fill="none" stroke="#fff" stroke-width="5" />
+          <path d="M37 37 L49 49" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      </a>
+      <a class="legal-back" href="/">← wyszukiwarka</a>
+    </header>
+
+    <main class="legal" id="main" tabindex="-1">
+      <h1>O projekcie matura.lol</h1>
+      <p class="legal-updated">
+        Dane zaktualizowano:
+        <!--UPDATED-->
+      </p>
+
+      <p>
+        matura.lol to bezpłatna wyszukiwarka zadań szkolnych i egzaminacyjnych. Wpisujesz słowa z
+        zadania albo filtrujesz po przedmiocie, roku i dziale, a serwis pokazuje pełną treść, obraz
+        oraz — gdy są dostępne — oficjalny klucz CKE i rozwiązanie. Poniżej wyjaśniamy, skąd
+        pochodzą dane i jak je oznaczamy.
+      </p>
+
+      <h2>Skąd pochodzą zadania</h2>
+      <p>
+        Główną część bazy stanowią zadania z <strong>oficjalnych arkuszy CKE i OKE</strong> (matura,
+        egzamin ósmoklasisty, gimnazjalny oraz egzaminy zawodowe). Tekst czytamy z warstwy tekstowej
+        plików PDF, a gdy jej brak — z rozpoznawania tekstu (OCR). Dlatego rzadko może pojawić się
+        drobny błąd OCR. Przy każdym zadaniu z arkusza jest odnośnik do
+        <strong>oryginalnego arkusza PDF</strong>, więc źródło możesz sprawdzić w każdej chwili.
+      </p>
+      <p>
+        Korpus uzupełniają szkolne zbiory zadań z odpowiedziami i wyjaśnieniami krok po kroku,
+        z podziałem na działy tematyczne.
+      </p>
+
+      <h2>Jak to działa</h2>
+
+      <h3>Wyszukiwanie</h3>
+      <p>
+        Treść każdego zadania i jego rozwiązanie trafiają do indeksu pełnotekstowego. Szukamy po
+        <strong>prefiksach</strong> (żeby złapać polskie odmiany), poprawiamy literówki i oddzielamy
+        część „treściową” zapytania od <strong>metadanych</strong> — przedmiotu, roku, poziomu, typu
+        arkusza i działu. Dlatego zapytanie typu „trudne zadania z trygonometrii” łączy dopasowanie
+        tekstu z filtrem, zamiast zgadywać.
+      </p>
+
+      <h3>Automatyczne kategorie: dział, trudność, sposób</h3>
+      <p>
+        Każde zadanie przechodzi przez model <strong>TypeSafe Jev</strong>. To nie model tekstowy —
+        zamiast pisać odpowiedź, odpowiada na zestaw pytań zamkniętych: jaki to dział (wybór z
+        <strong>oficjalnej listy działów z informatorów CKE</strong>), jak trudne, jak się je
+        rozwiązuje, jakiej formy odpowiedzi wymaga, jaki to poziom myślenia, ile zajmie czasu i
+        czego wymaga (np. rysunku, tablic, kalkulatora). Odpowiedzi są kalibrowane, więc wiemy też,
+        kiedy model nie jest pewny.
+      </p>
+      <p>
+        Z tych odpowiedzi budujemy <strong>wektor umiejętności</strong> zadania oraz jego
+        <strong>grupę</strong>. Dzięki temu filtry „dział”, „trudność” i „sposób” działają spójnie,
+        a zadania rozwiązuje się tak samo — nawet gdy wydawca arkusza nie podał żadnego działu.
+      </p>
+
+      <h3>Ukryte metatagi</h3>
+      <p>
+        Czasowniki poleceń (<code>oblicz</code>, <code>wykaż</code>, <code>narysuj</code>), formy
+        danych (<code>wykres</code>, <code>tabela</code>, <code>schemat</code>) i cechy
+        wywnioskowane przez Jev dopisujemy do indeksu metadanych. Nie pokazujemy ich w interfejsie,
+        ale dzięki nim pytania typu „zadania na dowodzenie” czy „wymaga tablic” znajdują właściwe
+        zadania, nawet jeśli te słowa nie występują w treści.
+      </p>
+
+      <h3>Kontrola jakości</h3>
+      <p>
+        Osobny przebieg Jev sprawdza, czy zapisana odpowiedź lub rozwiązanie rzeczywiście pasuje do
+        zadania. Wątpliwe pary trafiają do kolejki przeglądu, a nie są automatycznie podmieniane —
+        oficjalny klucz nigdy nie jest nadpisywany. „Podobne zadania” podpowiadamy na podstawie
+        grupy (dział · sposób · trudność · wymagane umiejętności), a nie tylko wspólnego działu.
+      </p>
+
+      <h2>Klucze odpowiedzi i rozwiązania</h2>
+      <p>Odpowiedzi mają trzy poziomy wiarygodności i zawsze oznaczamy, z którego pochodzą.</p>
+      <ul>
+        <li>
+          <strong>Klucz CKE</strong> — z oficjalnego klucza do arkusza; to odpowiedź oficjalna.
+        </li>
+        <li>
+          <strong>Zbiory zadań</strong> — uzupełniają brakujące odpowiedzi i rozwiązania krok
+          po kroku; są opisane jako nieoficjalne ze wskazaniem źródła.
+        </li>
+        <li>
+          <strong>AI</strong> — gdy brak klucza i rozwiązania, pokazujemy propozycję modelu z
+          plakietką „AI”; może zawierać błędy.
+        </li>
+      </ul>
+
+      <h2>Otwarty kod i dane</h2>
+      <p>
+        Cały projekt jest otwarty. Kod źródłowy, kompresowane dane i narzędzia tagowania publikujemy
+        na
+        <a href="https://github.com/matura-lol" target="_blank" rel="noopener"
+          >GitHubie (github.com/matura-lol)</a
+        >, a nieskompresowane dane oraz wytrenowane modele na
+        <a href="https://huggingface.co/matura-lol" target="_blank" rel="noopener"
+          >Hugging Face (huggingface.co/matura-lol)</a
+        >.
+      </p>
+
+      <h2>Jak zgłosić błąd</h2>
+      <p>
+        Znalazłeś błędną odpowiedź, literówkę albo brakujące zadanie? Napisz na
+        <a href="https://discord.gg/UBMVWXDJwU" target="_blank" rel="noopener">serwerze Discord</a>.
+        Poprawki wprowadzamy na bieżąco.
+      </p>
+
+      <h2>Prywatność</h2>
+      <p>
+        Nie zbieramy danych osobowych, nie używamy ciasteczek śledzących ani zewnętrznych narzędzi
+        analitycznych. Motyw strony zapisujemy tylko lokalnie w przeglądarce. Szczegóły znajdziesz w
+        <a href="/privacy">Polityce prywatności</a>.
+      </p>
+
+      <h2>Najczęstsze pytania</h2>
+      <details class="faq-item">
+        <summary>Czym jest matura.lol?</summary>
+        <p>
+          Bezpłatna wyszukiwarka zadań szkolnych i egzaminacyjnych: matury, egzaminu ósmoklasisty,
+          zbiorów zadań oraz arkuszy próbnych. Wpisujesz słowa z zadania albo filtrujesz po
+          przedmiocie, roku, poziomie i dziale.
+        </p>
+      </details>
+      <details class="faq-item">
+        <summary>Skąd pochodzą zadania?</summary>
+        <p>
+          Głównie z oficjalnych arkuszy CKE i OKE (matury, egzaminy ósmoklasisty, zawodowe), a także
+          ze szkolnych zbiorów zadań. Tekst czytamy z warstwy tekstowej PDF lub OCR. Link do
+          oryginalnego arkusza jest na stronie każdego zadania z egzaminu.
+        </p>
+      </details>
+      <details class="faq-item">
+        <summary>Czy klucze i rozwiązania są oficjalne?</summary>
+        <p>
+          Klucze oznaczone jako CKE są oficjalne. Odpowiedzi z innych serwisów są opisane jako
+          nieoficjalne, a rozwiązania AI mają plakietkę „AI” i mogą zawierać błędy.
+        </p>
+      </details>
+      <details class="faq-item">
+        <summary>Czy korzystanie jest bezpłatne?</summary>
+        <p>
+          Tak. Serwis nie wymaga konta, nie wyświetla reklam i nie ustawia ciasteczek śledzących.
+        </p>
+      </details>
+      <details class="faq-item">
+        <summary>Jak szybko znaleźć zadanie?</summary>
+        <p>
+          Wpisz charakterystyczne słowa z treści, np. „logarytm” albo „fotosynteza”, i zawęź wyniki
+          filtrami: przedmiot, rok, poziom, typ arkusza i dział.
+        </p>
+      </details>
+
+      <p>
+        <a class="primary-link" href="/">Zacznij od wyszukiwania →</a>
+        <a class="primary-link" href="/browse">Przeglądaj arkusze →</a>
+      </p>
+    </main>
+
+    <footer class="footer">
+      <span
+        >matura.lol · źródła: arkusze CKE i OKE (2002-2026). Treści edukacyjne. Serwis nieoficjalny,
+        niepowiązany z CKE ani OKE.</span
+      >
+      <nav class="footer-links">
+        <a href="/browse">Przeglądaj arkusze</a>
+        <a href="/about" aria-current="page">O projekcie</a>
+        <a href="https://discord.gg/UBMVWXDJwU" target="_blank" rel="noopener"
+          >Wsparcie na Discordzie</a
+        >
+        <a href="/privacy">Polityka prywatności</a>
+        <a href="/terms">Regulamin</a>
+        <a href="/legal">Nota prawna</a>
+        <a href="/docs">Dokumentacja</a>
+      </nav>
+    </footer>
+    <script src="/learn.js?v=38"></script>
+    <script src="/apptab.js?v=16"></script>
+  </body>
+</html>

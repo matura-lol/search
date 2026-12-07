@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Statystyka · matura.lol</title>
+    <meta
+      name="description"
+      content="Policz zadania w korpusie matura.lol i zobacz trend w latach — w podziale na przedmiot, kategorię, poziom, typ zadania i dział."
+    />
+    <meta name="robots" content="index,follow" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161a" />
+    <link rel="canonical" href="https://matura.lol/statystyka" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/theme.js?v=5"></script>
+    <link rel="stylesheet" href="/style.css?v=177" />
+    <link rel="stylesheet" href="/learn.css?v=82" />
+    <link rel="stylesheet" href="/statystyka.css?v=19" />
+  </head>
+  <body class="stats-page">
+    <a class="visually-hidden skip-link" href="#main">Przejdź do treści</a>
+
+    <header class="stats-appbar">
+      <a class="logo-mark" href="/" aria-label="matura.lol — strona główna">
+        <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="15" fill="#3b82f6" />
+          <circle cx="28" cy="28" r="12" fill="none" stroke="#fff" stroke-width="5" />
+          <path d="M37 37 L49 49" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      </a>
+      <h1 class="stats-appbar-title">Statystyka</h1>
+      <span class="stats-appbar-spacer" aria-hidden="true"></span>
+      <button
+        type="button"
+        id="stats-filters-open"
+        class="stats-filters-open"
+        aria-expanded="false"
+        aria-controls="stats-filters-view"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4" /></svg>
+        <span>Filtry</span>
+      </button>
+    </header>
+
+    <main class="stats" id="main" tabindex="-1">
+      <p class="stats-sub">
+        Policz zadania w korpusie i zobacz, jak zmieniały się w latach — prosto z publicznego API.
+        Przewijaj wykresy strzałkami.
+      </p>
+
+      <section class="stats-kpis" id="stats-kpis" hidden aria-label="Podsumowanie">
+        <div class="kpi"><b id="kpi-total">—</b><span>zadań w zbiorze</span></div>
+        <div class="kpi"><b id="kpi-groups">—</b><span>grup w podziale</span></div>
+        <div class="kpi"><b id="kpi-top">—</b><span>największa grupa</span></div>
+      </section>
+
+      <div class="stats-carousel" id="stats-carousel">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="car-track">
+            <section class="slide" data-idx="0" aria-label="Czego się uczyć">
+              <div class="stats-panel-head"><span>Czego się uczyć</span></div>
+              <div id="stats-insight" class="stats-insight"></div>
+              <div id="stats-ranking" class="stats-ranking"></div>
+            </section>
+            <section class="slide" data-idx="1" aria-label="Skład działów">
+              <div class="stats-panel-head">
+                <span>Skład zapytania</span>
+                <button
+                  type="button"
+                  class="stats-zoom"
+                  data-zoom="donut"
+                  aria-label="Powiększ wykres"
+                  title="Powiększ wykres"
+                >
+                  ⛶
+                </button>
+              </div>
+              <div id="stats-donut" class="stats-donut"></div>
+            </section>
+            <section class="slide" data-idx="2" aria-label="Trend w latach">
+              <div class="stats-panel-head">
+                <span>Trend w latach</span>
+                <button
+                  type="button"
+                  class="stats-zoom"
+                  data-zoom="chart"
+                  aria-label="Powiększ wykres"
+                  title="Powiększ wykres"
+                >
+                  ⛶
+                </button>
+              </div>
+              <div id="stats-chart" class="stats-chart"></div>
+              <div id="stats-legend" class="stats-legend"></div>
+            </section>
+            <section class="slide" data-idx="3" aria-label="Rozkład">
+              <div class="stats-panel-head">
+                <span id="stats-title">Rozkład</span>
+                <button type="button" id="stats-json-toggle" class="stats-ghost">JSON</button>
+              </div>
+              <div id="stats-bars" class="stats-bars" aria-live="polite"></div>
+              <pre id="stats-json" class="stats-json" hidden></pre>
+            </section>
+            <section class="slide" data-idx="4" aria-label="Tabela trendu">
+              <div class="stats-panel-head"><span>Tabela trendu</span></div>
+              <div id="stats-trend-table" class="stats-trend-table"></div>
+            </section>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="carousel-arrow prev"
+          id="car-prev"
+          aria-label="Poprzedni wykres"
+        >
+          ‹
+        </button>
+        <button
+          type="button"
+          class="carousel-arrow next"
+          id="car-next"
+          aria-label="Następny wykres"
+        >
+          ›
+        </button>
+        <div class="carousel-dots" id="car-dots"></div>
+      </div>
+
+      <p class="stats-note">
+        Dane pochodzą z <code>/api/search?count=…</code> — tego samego API, którego używają agenci.
+        <a href="/docs">Dokumentacja API →</a>
+      </p>
+    </main>
+
+    <section
+      class="stats-filters-view"
+      id="stats-filters-view"
+      aria-label="Filtry zapytania"
+      hidden
+    >
+      <header class="stats-filters-head">
+        <h2>Filtry zapytania</h2>
+        <button
+          type="button"
+          id="stats-filters-close"
+          class="stats-filters-close"
+          aria-label="Zamknij filtry"
+        >
+          ✕
+        </button>
+      </header>
+      <form id="stats-form" class="stats-form" role="search">
+        <div class="stats-qbar">
+          <input
+            id="st-q"
+            type="search"
+            autocomplete="off"
+            placeholder="Filtruj treść — np. logarytm, fotosynteza (opcjonalnie)"
+          />
+          <button type="submit" class="stats-run">Uruchom zapytanie</button>
+        </div>
+        <div class="stats-fields" id="stats-fields">
+          <label>Przedmiot<select id="st-subject"></select></label>
+          <label>Kategoria<select id="st-category"></select></label>
+          <label>Poziom<select id="st-level"></select></label>
+          <label>Typ zadania<select id="st-ptype"></select></label>
+          <label>Rok<select id="st-year"></select></label>
+          <label>Dział<select id="st-topic"></select></label>
+          <label
+            >Pogrupuj po<select id="st-count">
+              <option value="subject">przedmiot</option>
+              <option value="category">kategoria</option>
+              <option value="level">poziom</option>
+              <option value="ptype">typ zadania</option>
+              <option value="year" selected>rok</option>
+              <option value="month">miesiąc</option>
+              <option value="variant">formuła</option>
+              <option value="topic">dział</option>
+            </select></label
+          >
+          <label
+            >Rozbij trend po<select id="st-split">
+              <option value="">bez podziału</option>
+              <option value="level">poziom</option>
+              <option value="category">kategoria</option>
+              <option value="ptype">typ zadania</option>
+            </select></label
+          >
+        </div>
+        <p class="stats-error" id="stats-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="stats-zoomview" id="stats-zoomview" hidden aria-label="Powiększony wykres">
+      <div class="stats-zoombar">
+        <span class="stats-zoom-title" id="stats-zoom-title"></span>
+        <span class="stats-zoom-hint">przewiń kółkiem, aby przybliżyć</span>
+        <button type="button" id="stats-zoom-close" class="stats-zoom-close" aria-label="Zamknij">
+          ✕
+        </button>
+      </div>
+      <div class="stats-zoomstage" id="stats-zoomstage"></div>
+    </section>
+
+    <script src="/statystyka.js?v=17"></script>
+    <script src="/learn.js?v=38"></script>
+    <script src="/apptab.js?v=16"></script>
+  </body>
+</html>

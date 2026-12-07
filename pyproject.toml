@@ -1,0 +1,51 @@
+[project]
+name = "matura.lol"
+version = "0.1.0"
+description = "Wyszukiwarka zadań szkolnych i egzaminacyjnych (matura, egzamin ósmoklasisty, podręczniki, egzaminy zawodowe) z OCR i kluczami odpowiedzi"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "latex2mathml>=3.81",
+    "mcp>=2.2.0",
+    "numpy>=2",
+    "pillow>=10",
+    "psycopg[binary,pool]>=3.2",
+    "pymupdf>=1.28.0",
+    "pytesseract>=0.3.13",
+    "scipy>=1.13",
+    "starlette>=1.7.0",
+    "uvicorn[standard]>=0.32",
+    "mojo-gate",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.26,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "search_matugen"
+module-root = "src"
+
+[tool.uv.sources]
+mojo-gate = { git = "https://github.com/morawskidotmy/mojo-gate.git" }
+
+[project.scripts]
+search-matugen = "search_matugen.cli:main"
+matura-lol = "search_matugen.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "C901", "SIM", "PTH", "C4", "PIE", "RUF", "DTZ", "RET", "ARG", "PERF"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "tests"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.16"]

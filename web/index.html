@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>matura.lol — wyszukiwarka zadań szkolnych i egzaminacyjnych</title>
+    <!--META-->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://matura.lol/#organization",
+            "name": "matura.lol",
+            "url": "https://matura.lol/",
+            "logo": "https://matura.lol/og.png",
+            "description": "Wyszukiwarka zadań szkolnych i egzaminacyjnych."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://matura.lol/#website",
+            "name": "matura.lol",
+            "url": "https://matura.lol/",
+            "inLanguage": "pl-PL",
+            "publisher": { "@id": "https://matura.lol/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://matura.lol/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://matura.lol/#webpage",
+            "url": "https://matura.lol/",
+            "isPartOf": { "@id": "https://matura.lol/#website" },
+            "inLanguage": "pl-PL",
+            "creditText": "matura.lol",
+            "usageInfo": "https://matura.lol/agents.md"
+          }
+        ]
+      }
+    </script>
+    <script src="/theme.js?v=5"></script>
+    <link rel="stylesheet" href="/style.css?v=177" />
+    <link rel="stylesheet" href="/learn.css?v=82" />
+  </head>
+  <body>
+    <a class="visually-hidden skip-link" href="#main">Przejdź do treści</a>
+    <header id="topbar" class="topbar hidden">
+      <a class="logo-mark" id="home-link" href="/" aria-label="matura.lol — strona główna">
+        <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="15" fill="#3b82f6" />
+          <circle cx="28" cy="28" r="12" fill="none" stroke="#fff" stroke-width="5" />
+          <path d="M37 37 L49 49" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+        </svg>
+      </a>
+      <form id="form-top" class="searchbox compact" role="search">
+        <input
+          id="q-top"
+          type="search"
+          autocomplete="off"
+          aria-label="Szukaj zadań"
+          placeholder="Szukaj zadania…"
+        />
+        <button type="submit" class="searchbtn" aria-label="Szukaj">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.2-3.2" />
+          </svg>
+        </button>
+      </form>
+      <div class="topbar-right">
+        <div class="learn-cue topbar-cue" id="topbar-learn">
+          <button
+            type="button"
+            class="learn-cue-main"
+            id="topbar-learn-main"
+            aria-label="Tryb nauki — otwórz"
+            title="Tryb nauki — otwórz"
+          >
+            <span class="learn-cue-fire" aria-hidden="true">
+              <svg class="learn-cue-flame" viewBox="0 0 40 48">
+                <path
+                  class="f-outer"
+                  d="M20 3 C21 10 24 13 26 10 C28 15 34 17 35 25 C36 35 29 46 20 46 C11 46 4 36 5 26 C6 18 12 15 13 8 C16 12 19 9 20 3 Z"
+                />
+                <path
+                  class="f-mid"
+                  d="M20 13 C21 18 25 19 26.5 17 C28 21 32 24 31.5 30 C31 37 26 43 20 43 C14 43 9 36 9.5 30 C10 24 14 21 14.5 15 C16.5 18 19 17 20 13 Z"
+                />
+                <path
+                  class="f-inner"
+                  d="M20 22 C21 26 24 27 25 25.5 C25.8 28.5 28 31 27.4 34.5 C26.8 38.5 23.5 41.5 20 41.5 C16.5 41.5 13.2 38.5 12.6 34.5 C12 31 14.2 28.5 15 25.5 C16 27 19 26 20 22 Z"
+                />
+                <path
+                  class="f-core"
+                  d="M20 30 C20.6 32 22.5 33 22.4 35.2 C22.3 37.6 21.2 39.2 20 39.2 C18.8 39.2 17.7 37.6 17.6 35.2 C17.5 33 19.4 32 20 30 Z"
+                />
+              </svg>
+            </span>
+            <span class="learn-cue-label"><span class="learn-cue-text">Tryb nauki</span></span>
+          </button>
+          <button
+            type="button"
+            class="learn-cue-x"
+            id="topbar-learn-close"
+            aria-label="Nie chcę trybu nauki"
+            title="Nie chcę trybu nauki"
+          >
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path
+                d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <a
+          class="discord-link"
+          href="https://discord.gg/UBMVWXDJwU"
+          target="_blank"
+          rel="noopener"
+          aria-label="Wsparcie na Discordzie"
+          title="Wsparcie na Discordzie"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M20.317 4.3698a19.7913 19.7913 0 0 0-4.8851-1.5152.0741.0741 0 0 0-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 0 0-.0785-.037 19.7363 19.7363 0 0 0-4.8852 1.515.0699.0699 0 0 0-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 0 0 .0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 0 0-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 0 1-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 0 1 .0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 0 1 .0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 0 1-.0066.1276 12.2986 12.2986 0 0 1-1.873.8914.0766.0766 0 0 0-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 0 0 .0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 0 0 .0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 0 0-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"
+            />
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="themebtn"
+          id="theme-toggle"
+          aria-label="Przełącz motyw"
+          title="Przełącz motyw"
+        >
+          <span class="theme-bento-bg" aria-hidden="true">
+            <svg class="theme-stars" viewBox="0 0 34 34" fill="none">
+              <path
+                class="theme-star star-1"
+                d="M8 7 L8.8 8.7 L10.5 9.5 L8.8 10.3 L8 12 L7.2 10.3 L5.5 9.5 L7.2 8.7 Z"
+                fill="#ffeaa7"
+              />
+              <path
+                class="theme-star star-2"
+                d="M25.5 7.5 L26.2 8.8 L27.5 9.5 L26.2 10.2 L25.5 11.5 L24.8 10.2 L23.5 9.5 L24.8 8.8 Z"
+                fill="#ffffff"
+              />
+              <path
+                class="theme-star star-3"
+                d="M7.5 23 L8.1 24.1 L9.2 24.6 L8.1 25.1 L7.5 26.2 L6.9 25.1 L5.8 24.6 L6.9 24.1 Z"
+                fill="#ffd166"
+              />
+              <circle class="theme-star star-dot-2" cx="13" cy="5.5" r="0.8" fill="#ffeaa7" />
+            </svg>
+            <svg class="theme-cloud-back" viewBox="0 0 34 34" fill="none">
+              <path
+                d="M 5 17 C 4 17 3 15.5 3.5 14 C 4 12.5 5.5 11.5 7 12 C 8 10 10.5 9 13 9.5 C 15.5 10 17 12 17 13.5 C 18.5 13.5 19.5 14.5 19.5 16 C 19.5 17 18.5 17 18 17 Z"
+                fill="#b9d6f3"
+                opacity="0.95"
+              />
+            </svg>
+          </span>
+          <span class="theme-glyph">🌙</span>
+          <span class="theme-front-bg" aria-hidden="true">
+            <svg class="theme-cloud-front" viewBox="0 0 34 34" fill="none">
+              <path
+                d="M 13 26 C 11.8 26 11 24.8 11.5 23.5 C 12 22 13.5 21 15 21.5 C 16 19.5 18.5 18.5 21 19 C 23.5 19.5 25 21.2 25 22.8 C 26.5 22.8 27.5 23.8 27.5 25.2 C 27.5 26 26.5 26 26 26 Z"
+                fill="#ffffff"
+              />
+            </svg>
+          </span>
+        </button>
+        <div class="menu" id="topbar-menu">
+          <button
+            type="button"
+            class="menu-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-label="Menu"
+            title="Menu"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="5" r="1.7" />
+              <circle cx="12" cy="12" r="1.7" />
+              <circle cx="12" cy="19" r="1.7" />
+            </svg>
+          </button>
+          <div class="menu-list" role="menu" hidden>
+            <a role="menuitem" href="/browse">Przeglądaj arkusze</a>
+            <a role="menuitem" href="/statystyka">Statystyka</a>
+            <a role="menuitem" href="/docs">Dokumentacja</a>
+            <a role="menuitem" href="/about">O projekcie</a>
+            <a role="menuitem" href="/privacy">Polityka prywatności</a>
+            <a role="menuitem" href="/terms">Regulamin</a>
+            <a role="menuitem" href="/legal">Nota prawna</a>
+            <a role="menuitem" href="https://discord.gg/UBMVWXDJwU" target="_blank" rel="noopener"
+              >Wsparcie na Discordzie</a
+            >
+          </div>
+        </div>
+      </div>
+      <div id="loadbar" class="loadbar" hidden aria-hidden="true"></div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="home" class="home">
+        <!--TICKER-->
+        <div class="home-actions">
+          <a
+            class="discord-link"
+            href="https://discord.gg/UBMVWXDJwU"
+            target="_blank"
+            rel="noopener"
+            aria-label="Wsparcie na Discordzie"
+            title="Wsparcie na Discordzie"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M20.317 4.3698a19.7913 19.7913 0 0 0-4.8851-1.5152.0741.0741 0 0 0-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 0 0-.0785-.037 19.7363 19.7363 0 0 0-4.8852 1.515.0699.0699 0 0 0-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 0 0 .0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 0 0-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 0 1-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 0 1 .0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 0 1 .0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 0 1-.0066.1276 12.2986 12.2986 0 0 1-1.873.8914.0766.0766 0 0 0-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 0 0 .0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 0 0 .0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 0 0-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"
+              />
+            </svg>
+          </a>
+          <button type="button" class="themebtn" aria-label="Przełącz motyw">
+            <span class="theme-bento-bg" aria-hidden="true">
+              <svg class="theme-stars" viewBox="0 0 34 34" fill="none">
+                <path
+                  class="theme-star star-1"
+                  d="M8 7 L8.8 8.7 L10.5 9.5 L8.8 10.3 L8 12 L7.2 10.3 L5.5 9.5 L7.2 8.7 Z"
+                  fill="#ffeaa7"
+                />
+                <path
+                  class="theme-star star-2"
+                  d="M25.5 7.5 L26.2 8.8 L27.5 9.5 L26.2 10.2 L25.5 11.5 L24.8 10.2 L23.5 9.5 L24.8 8.8 Z"
+                  fill="#ffffff"
+                />
+                <path
+                  class="theme-star star-3"
+                  d="M7.5 23 L8.1 24.1 L9.2 24.6 L8.1 25.1 L7.5 26.2 L6.9 25.1 L5.8 24.6 L6.9 24.1 Z"
+                  fill="#ffd166"
+                />
+                <circle class="theme-star star-dot-2" cx="13" cy="5.5" r="0.8" fill="#ffeaa7" />
+              </svg>
+              <svg class="theme-cloud-back" viewBox="0 0 34 34" fill="none">
+                <path
+                  d="M 5 17 C 4 17 3 15.5 3.5 14 C 4 12.5 5.5 11.5 7 12 C 8 10 10.5 9 13 9.5 C 15.5 10 17 12 17 13.5 C 18.5 13.5 19.5 14.5 19.5 16 C 19.5 17 18.5 17 18 17 Z"
+                  fill="#b9d6f3"
+                  opacity="0.95"
+                />
+              </svg>
+            </span>
+            <span class="theme-glyph">🌙</span>
+            <span class="theme-front-bg" aria-hidden="true">
+              <svg class="theme-cloud-front" viewBox="0 0 34 34" fill="none">
+                <path
+                  d="M 13 26 C 11.8 26 11 24.8 11.5 23.5 C 12 22 13.5 21 15 21.5 C 16 19.5 18.5 18.5 21 19 C 23.5 19.5 25 21.2 25 22.8 C 26.5 22.8 27.5 23.8 27.5 25.2 C 27.5 26 26.5 26 26 26 Z"
+                  fill="#ffffff"
+                />
+              </svg>
+            </span>
+          </button>
+          <div class="menu home-menu" id="home-menu">
+            <button
+              type="button"
+              class="menu-btn"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="Menu"
+              title="Menu"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="5" r="1.7" />
+                <circle cx="12" cy="12" r="1.7" />
+                <circle cx="12" cy="19" r="1.7" />
+              </svg>
+            </button>
+            <div class="menu-list" role="menu" hidden>
+              <a role="menuitem" href="/browse">Przeglądaj arkusze</a>
+              <a role="menuitem" href="/statystyka">Statystyka</a>
+              <a role="menuitem" href="/docs">Dokumentacja</a>
+              <a role="menuitem" href="/about">O projekcie</a>
+              <a role="menuitem" href="/privacy">Polityka prywatności</a>
+              <a role="menuitem" href="/terms">Regulamin</a>
+              <a role="menuitem" href="/legal">Nota prawna</a>
+              <a role="menuitem" href="https://discord.gg/UBMVWXDJwU" target="_blank" rel="noopener"
+                >Wsparcie na Discordzie</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <rect x="4" y="4" width="56" height="56" rx="15" fill="#3b82f6" />
+              <circle cx="28" cy="28" r="12" fill="none" stroke="#fff" stroke-width="5" />
+              <path d="M37 37 L49 49" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <h1 class="logo-flip" id="logo-flip">
+            <span class="logo-face logo-front logo">matura<span>.lol</span></span>
+            <span class="logo-face logo-back" id="logo-days">Dni do matury: —</span>
+          </h1>
+        </div>
+        <form id="form-home" class="searchbox" role="search">
+          <input
+            id="q-home"
+            type="search"
+            autocomplete="off"
+            aria-label="Szukaj zadań"
+            placeholder="Szukaj zadania — np. logarytm, fotosynteza, ciąg geometryczny…"
+          />
+          <button type="submit" class="searchbtn" aria-label="Szukaj">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.2-3.2" />
+            </svg>
+          </button>
+        </form>
+        <p class="tagline">Wyszukiwarka zadań szkolnych i egzaminacyjnych</p>
+        <p class="hint">
+          Wpisz słowa z treści zadania. Filtruj po przedmiocie, roku i typie arkusza.
+        </p>
+        <div id="home-stats" class="home-stats"></div>
+        <div class="learn-cue" id="learn-cue">
+          <button
+            type="button"
+            class="learn-cue-main"
+            id="home-learn-go"
+            aria-label="Tryb nauki — otwórz stronę nauki"
+          >
+            <span class="learn-cue-fire" aria-hidden="true">
+              <svg class="learn-cue-flame" viewBox="0 0 40 48">
+                <path
+                  class="f-outer"
+                  d="M20 3 C21 10 24 13 26 10 C28 15 34 17 35 25 C36 35 29 46 20 46 C11 46 4 36 5 26 C6 18 12 15 13 8 C16 12 19 9 20 3 Z"
+                />
+                <path
+                  class="f-mid"
+                  d="M20 13 C21 18 25 19 26.5 17 C28 21 32 24 31.5 30 C31 37 26 43 20 43 C14 43 9 36 9.5 30 C10 24 14 21 14.5 15 C16.5 18 19 17 20 13 Z"
+                />
+                <path
+                  class="f-inner"
+                  d="M20 22 C21 26 24 27 25 25.5 C25.8 28.5 28 31 27.4 34.5 C26.8 38.5 23.5 41.5 20 41.5 C16.5 41.5 13.2 38.5 12.6 34.5 C12 31 14.2 28.5 15 25.5 C16 27 19 26 20 22 Z"
+                />
+                <path
+                  class="f-core"
+                  d="M20 30 C20.6 32 22.5 33 22.4 35.2 C22.3 37.6 21.2 39.2 20 39.2 C18.8 39.2 17.7 37.6 17.6 35.2 C17.5 33 19.4 32 20 30 Z"
+                />
+              </svg>
+            </span>
+            <span class="learn-cue-label">
+              <span class="learn-cue-text">Tryb nauki</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="learn-cue-x"
+            id="home-learn-off"
+            aria-label="Nie chcę trybu nauki"
+            title="Nie chcę trybu nauki"
+          >
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path
+                d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="discover" class="discover hidden" aria-labelledby="learn-widget-title">
+        <div class="discover-inner">
+          <section class="learn-widget" aria-labelledby="learn-widget-title">
+            <div class="learn-widget-head">
+              <p class="learn-kicker">Tryb nauki</p>
+              <h2 class="learn-widget-title" id="learn-widget-title">Ucz się skuteczniej</h2>
+              <p class="learn-widget-sub">Trzy narzędzia oparte na sprawdzonych metodach nauki.</p>
+            </div>
+            <div class="learn-widget-grid">
+              <div class="learn-glow" aria-hidden="true"></div>
+              <div class="learn-panel">
+                <p class="learn-kicker">Szukaj</p>
+                <h3>Wyszukiwarka zadań</h3>
+                <p>
+                  Pełnotekstowe przeszukiwanie arkuszy CKE i OKE — zadania, klucze i rozwiązania w
+                  jednym miejscu.
+                </p>
+                <button type="button" class="btn" data-focus-search>Szukaj zadania</button>
+              </div>
+              <div class="learn-panel learn-panel-fire">
+                <p class="learn-kicker">Metoda: powtórki rozłożone (SM-2)</p>
+                <h3>Wpajanie wiedzy <span aria-hidden="true">🔥</span></h3>
+                <p>
+                  Wpisz temat, przedmiot albo kod kwalifikacji — zbudujemy z pasujących zadań talię
+                  i rozłożymy powtórki w czasie. W tle masz Pomodoro.
+                </p>
+                <p class="learn-src">
+                  <a
+                    href="https://www.super-memory.com/english/ol/sm2.htm"
+                    target="_blank"
+                    rel="noopener"
+                    >Czym jest SM-2? ↗</a
+                  >
+                </p>
+                <label class="learn-field" for="learn-term-input">Temat</label>
+                <div class="learn-combo">
+                  <input
+                    id="learn-term-input"
+                    type="text"
+                    autocomplete="off"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-controls="learn-term-list"
+                    aria-autocomplete="list"
+                    placeholder="np. prawdopodobieństwo, fotosynteza, ELM.02…"
+                  />
+                  <div id="learn-term-list" class="learn-combo-list" role="listbox" hidden></div>
+                </div>
+                <div class="learn-control">
+                  <button type="button" class="btn primary" id="learn-start" disabled>
+                    Zacznij naukę
+                  </button>
+                  <span class="learn-note" id="learn-due"></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <h2 class="discover-heading" id="discover-heading">Odkryj więcej z matura.lol</h2>
+
+          <div class="bento">
+            <button type="button" class="bento-card bento-fire" data-tool="sm2">
+              <span class="bento-emoji" aria-hidden="true">🔥</span>
+              <span class="bento-title">Wpajanie wiedzy</span>
+              <span class="bento-text"
+                >Fiszki z algorytmem SM-2, powtórki rozłożone w czasie i wbudowany Pomodoro
+                25/5.</span
+              >
+              <span class="bento-label">Powtórki rozłożone</span>
+            </button>
+            <button type="button" class="bento-card" data-tool="recall">
+              <span class="bento-emoji" aria-hidden="true">🧠</span>
+              <span class="bento-title">Szybka powtórka</span>
+              <span class="bento-text"
+                >Najpierw przypominasz sobie sam, dopiero potem sprawdzasz odpowiedź — tak działa
+                efekt testowania.</span
+              >
+              <span class="bento-label">Aktywne przypominanie</span>
+            </button>
+            <button type="button" class="bento-card" data-tool="interleave">
+              <span class="bento-emoji" aria-hidden="true">⚡</span>
+              <span class="bento-title">Trening przekrojowy</span>
+              <span class="bento-text"
+                >Mieszamy zadania z kilku tematów, żebyś ćwiczył rozpoznawanie metod, a nie
+                schematów.</span
+              >
+              <span class="bento-label">Przeplatanie</span>
+            </button>
+          </div>
+
+          <div class="history-cta">
+            <button type="button" class="btn" id="learn-history-btn" aria-haspopup="dialog">
+              📚 Kontynuuj sesję
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="problem" class="problem hidden"></section>
+
+      <section id="results" class="results hidden">
+        <h2 class="visually-hidden" id="results-heading" tabindex="-1">Wyniki wyszukiwania</h2>
+        <nav class="tabs" id="tabs" aria-label="Typ arkusza"></nav>
+        <div class="tools" id="tools">
+          <button
+            type="button"
+            class="tools-summary"
+            id="tools-toggle"
+            aria-expanded="false"
+            aria-controls="filters"
+          >
+            narzędzia
+          </button>
+          <div class="tools-panel" id="tools-panel">
+            <div class="tools-clip">
+              <div class="filterbar" id="filters" role="group" aria-label="Filtry"></div>
+            </div>
+          </div>
+        </div>
+        <div class="results-cols">
+          <aside id="recap" class="recap" hidden aria-label="Podsumowanie wyników">
+            <div class="recap-card">
+              <div class="recap-head">
+                <span class="recap-title">Recap</span>
+                <button
+                  type="button"
+                  class="panel-close"
+                  id="recap-close"
+                  aria-label="Ukryj recap"
+                  title="Ukryj"
+                >
+                  <svg viewBox="0 0 12 12" aria-hidden="true">
+                    <path
+                      d="M2.5 2.5 L9.5 9.5 M9.5 2.5 L2.5 9.5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="recap-kpis" id="recap-kpis"></div>
+              <div class="recap-top">
+                <div class="recap-donut" id="recap-donut" aria-hidden="true"></div>
+                <div class="recap-difficulty" id="recap-difficulty" hidden></div>
+              </div>
+              <div class="recap-bars" id="recap-bars"></div>
+              <div class="recap-paper" id="recap-paper"></div>
+            </div>
+          </aside>
+          <div class="results-wrap">
+            <div id="meta" class="results-meta" role="status"></div>
+            <section id="pdf-carousel-block" class="carousel-block" hidden>
+              <h2 class="carousel-label">Arkusze</h2>
+              <div id="pdf-carousel" class="pdf-carousel" aria-label="Arkusze do pobrania"></div>
+            </section>
+            <div id="list" class="list"></div>
+            <div id="pager" class="pager"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="apptabbar" id="apptabbar" aria-label="Nawigacja">
+      <a class="apptab" data-tab="home" href="/" aria-label="Szukaj" title="Szukaj">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.3-3.3" />
+        </svg>
+        <span>Szukaj</span>
+      </a>
+      <a
+        class="apptab"
+        data-tab="browse"
+        href="/browse"
+        aria-label="Przeglądaj arkusze"
+        title="Przeglądaj"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+        >
+          <rect x="4" y="4" width="7" height="7" rx="2" />
+          <rect x="13" y="4" width="7" height="7" rx="2" />
+          <rect x="4" y="13" width="7" height="7" rx="2" />
+          <rect x="13" y="13" width="7" height="7" rx="2" />
+        </svg>
+        <span>Przeglądaj</span>
+      </a>
+      <button
+        class="apptab"
+        data-tab="learn"
+        type="button"
+        aria-label="Tryb nauki"
+        title="Tryb nauki"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"
+          />
+        </svg>
+        <span>Nauka</span>
+      </button>
+      <a
+        class="apptab"
+        data-tab="stats"
+        href="/statystyka"
+        aria-label="Statystyka"
+        title="Statystyka"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+        >
+          <path d="M4 20V11M10 20V4M16 20v-6M21 20H3" />
+        </svg>
+        <span>Statystyka</span>
+      </a>
+      <button
+        class="apptab"
+        data-tab="menu"
+        type="button"
+        aria-expanded="false"
+        aria-haspopup="menu"
+        aria-label="Więcej"
+        title="Więcej"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="5" r="1.8" />
+          <circle cx="12" cy="12" r="1.8" />
+          <circle cx="12" cy="19" r="1.8" />
+        </svg>
+        <span>Więcej</span>
+      </button>
+      <div class="apptab-menu" id="apptab-menu" role="menu" hidden>
+        <a role="menuitem" href="/docs">Dokumentacja</a>
+        <a role="menuitem" href="/about">O projekcie</a>
+        <a role="menuitem" href="/privacy">Polityka prywatności</a>
+        <a role="menuitem" href="/terms">Regulamin</a>
+        <a role="menuitem" href="/legal">Nota prawna</a>
+        <a role="menuitem" href="https://discord.gg/UBMVWXDJwU" target="_blank" rel="noopener"
+          >Wsparcie na Discordzie</a
+        >
+      </div>
+    </nav>
+
+    <script src="/app.js?v=105"></script>
+    <script src="/learn.js?v=38"></script>
+    <script src="/apptab.js?v=16"></script>
+  </body>
+</html>
